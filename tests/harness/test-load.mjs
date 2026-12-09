@@ -21,7 +21,7 @@ try {
   const ui = await ev(`JSON.stringify({ status: document.getElementById('cf-status').textContent, badge: !!document.querySelector('.badge.source'), dates: document.querySelectorAll('.res-date').length, verify: !!document.querySelector('#cf-answer .verify'), alts: document.querySelectorAll('#cf-answer .alts .alt').length, altsClosed: document.querySelector('#cf-answer .alts')?.open === false, cards: document.querySelectorAll('#cf-results .result').length })`);
   console.log('검색 화면:', ui);
   await ev(`(document.querySelector('#cf-answer .alts').open = true, window.scrollTo(0, 0), 1)`);
-  { const r = await b.send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false }); (await import('node:fs')).writeFileSync(`${TB}/results/alts-open.png`, Buffer.from(r.result.data, 'base64')); }
+  { const r = await b.send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false }); (await import('node:fs')).mkdirSync(`${TB}/results`, { recursive: true }), (await import('node:fs')).writeFileSync(`${TB}/results/alts-open.png`, Buffer.from(r.result.data, 'base64')); }
   // 설정 화면: 순서·고급 접힘
   await ev(`(document.querySelector('.tab[data-view="settings"]').click(), 1)`);
   await sleep(300);

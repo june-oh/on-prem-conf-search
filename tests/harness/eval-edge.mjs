@@ -17,7 +17,7 @@ mkdirSync(`${TB}/results`, { recursive: true });
 try {
   await b.open('evalpage.html');
   if (process.env.BASE) console.log('base', await b.ev(`setBase(${JSON.stringify(process.env.BASE)})`));
-  const lm = await b.ev(`loadModels(${JSON.stringify({ threads, embModel, rerankModel: process.env.RERANK || null })})`, 300000);
+  const lm = await b.ev(`loadModels(${JSON.stringify({ threads, embModel, rerankModel: process.env.RERANK || 'KURE-Reranker-nano.Q8_0.gguf' })})`, 300000);
   console.log('models loaded', lm, 'threads', threads, embModel);
   if (configs.some((c) => c.useTitleIndex)) console.log('title index', await b.ev('buildTitleIndex()', 1800000));
   for (const cfg of configs) {

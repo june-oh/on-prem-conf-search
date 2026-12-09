@@ -7,6 +7,8 @@ window.setBase = (b) => { BASE = b; return BASE; };
 let emb = null, gen = null, rr = null;
 
 async function loadParts(base) {
+  // 단일 파일(setup 스크립트 기본) 또는 35MB 조각(.001 …) 모두 지원
+  try { const r = await fetch(`models/${base}`); if (r.ok) return new File([await r.blob()], base); } catch {}
   const parts = [];
   for (let i = 1; i < 999; i++) {
     let res;
@@ -14,7 +16,7 @@ async function loadParts(base) {
     if (!res.ok) break;
     parts.push(await res.blob());
   }
-  if (!parts.length) throw new Error('no parts: ' + base);
+  if (!parts.length) throw new Error('모델 없음: models/' + base);
   return new File(parts, base);
 }
 function mk() {
@@ -27,18 +29,23 @@ window.loadModels = async ({ embModel = 'LFM2.5-Embedding-350M-Q4_K_M.gguf', gen
   const t0 = performance.now();
   if (emb) { await emb.exit(); emb = null; }
   if (gen) { await gen.exit(); gen = null; }
-  emb = mk();
-  await emb.loadModel([await loadParts(embModel)], { embeddings: true, n_ctx: 512, n_batch: 512, n_ubatch: 512, n_threads: threads, n_gpu_layers: 0, n_parallel: 1 });
+  // 임베딩·생성 모델은 선택 사항: 없으면 건너뛴다 (재정렬 모델만으로 기본 평가가 된다)
+  try {
+    emb = mk();
+    await emb.loadModel([await loadParts(embModel)], { embeddings: true, n_ctx: 512, n_batch: 512, n_ubatch: 512, n_threads: threads, n_gpu_layers: 0, n_parallel: 1 });
+  } catch (e) { emb = null; console.warn('임베딩 모델 건너뜀:', String(e)); }
   if (withGen) {
-    gen = mk();
-    await gen.loadModel([await loadParts(genModel)], { n_ctx: 2048, n_batch: 512, n_threads: threads, n_gpu_layers: 0, n_parallel: 1 });
+    try {
+      gen = mk();
+      await gen.loadModel([await loadParts(genModel)], { n_ctx: 2048, n_batch: 512, n_threads: threads, n_gpu_layers: 0, n_parallel: 1 });
+    } catch (e) { gen = null; console.warn('생성 모델 건너뜀:', String(e)); }
   }
   if (rerankModel) {
     if (rr) { await rr.exit(); rr = null; }
     rr = mk();
     await rr.loadModel([await loadParts(rerankModel)], { embeddings: true, pooling_type: 'rank', n_ctx: 512, n_batch: 512, n_ubatch: 512, n_threads: threads, n_gpu_layers: 0, n_parallel: 1 });
   }
-  return { ms: Math.round(performance.now() - t0), rerank: !!rr, embThreads: emb.getNumThreads(), embMT: emb.isMultithread(), genThreads: gen?.getNumThreads() };
+  return { ms: Math.round(performance.now() - t0), rerank: !!rr, embThreads: (rr || emb || gen)?.getNumThreads(), embMT: (rr || emb || gen)?.isMultithread(), genThreads: gen?.getNumThreads(), models: { rerank: !!rr, emb: !!emb, gen: !!gen } };
 };
 
 const embedCache = new Map();

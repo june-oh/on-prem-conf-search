@@ -24,5 +24,5 @@ export function makeExt({ ports = [8095, 8096, 8097], eval: withEval = false } =
   m.host_permissions = ports.map((p) => `http://127.0.0.1:${p}/*`);
   fs.writeFileSync(path.join(dir, 'manifest.json'), JSON.stringify(m, null, 2));
   if (withEval) for (const f of ['evalpage.html', 'evalpage.js']) fs.copyFileSync(path.join(TESTS, 'eval', f), path.join(dir, f));
-  return dir.replace(/\/g, '/');
+  return dir.replace(/\\/g, '/');
 }

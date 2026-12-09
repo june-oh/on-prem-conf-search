@@ -24,7 +24,7 @@ AI 모델은 **이 PC의 CPU에서만** 돌고(WASM), 외부 API·클라우드·
 ### 1. 클론하고 모델 받기 (인터넷이 되는 PC)
 
 ```bash
-git clone https://github.com/<계정>/on-prem-conf-search.git
+git clone https://github.com/june-oh/on-prem-conf-search.git
 cd on-prem-conf-search
 ```
 

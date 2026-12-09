@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>리트리버</title>
+  <link rel="icon" href="icons/icon-32.png" />
+  <link rel="stylesheet" href="style.css" />
+  <!-- CSP: 인라인 스크립트 금지. 모든 JS는 외부 파일(module)로만 로드 -->
+  <script type="module" src="app.js"></script>
+  <script type="module" src="confluence.js"></script>
+  <script type="module" src="ui.js"></script>
+</head>
+<body>
+  <header class="app-head">
+    <img class="app-icon" src="icons/icon-32.png" alt="" width="24" height="24" />
+    <div class="app-title">
+      <h1>리트리버</h1>
+      <span class="app-sub">사내 위키 AI 검색 · 이 PC에서만 실행</span>
+    </div>
+    <button type="button" id="open-tab" class="ghost hidden" title="이 화면을 새 탭으로 크게 열기">새 탭으로</button>
+  </header>
+
+  <!-- 모델 상태: 평소에는 한 줄 요약, 펼치면 상세 -->
+  <details class="status-card" id="model-status">
+    <summary>
+      <span class="dot" id="sys-dot" aria-hidden="true"></span>
+      <span id="sys-summary">모델 준비 중…</span>
+      <span class="status-more">상세</span>
+    </summary>
+    <div class="status-body">
+      <div class="model-row">
+        <span class="label">재정렬 모델</span>
+        <progress id="rr-progress" max="100" value="0"></progress>
+        <span id="rr-status" class="status">대기</span>
+      </div>
+      <div class="model-row">
+        <span class="label">생성 모델</span>
+        <progress id="gen-progress" max="100" value="0"></progress>
+        <span id="gen-status" class="status">대기</span>
+      </div>
+      <div class="model-row">
+        <span class="label">임베딩 모델</span>
+        <progress id="emb-progress" max="100" value="0"></progress>
+        <span id="emb-status" class="status">대기</span>
+      </div>
+      <div class="model-row">
+        <span class="label">방문기록 인덱스</span>
+        <progress id="idx-progress" max="100" value="0"></progress>
+        <span id="idx-status" class="status">대기</span>
+      </div>
+      <div class="row">
+        <button id="btn-load" class="secondary small-btn">모델 다시 로드</button>
+        <button id="btn-index" class="secondary small-btn">방문기록 증분 업데이트</button>
+        <button id="btn-reindex" class="ghost small-btn">인덱스 전체 재구축</button>
+      </div>
+      <div id="env" class="env"></div>
+    </div>
+  </details>
+  <div id="error-box" class="error hidden" role="alert"></div>
+
+  <!-- 탭 -->
+  <nav class="tabs" role="tablist" aria-label="기능">
+    <button class="tab active" role="tab" id="tab-confluence" aria-selected="true" aria-controls="view-confluence" data-view="confluence">Confluence</button>
+    <button class="tab" role="tab" id="tab-search" aria-selected="false" aria-controls="view-search" tabindex="-1" data-view="search">방문기록</button>
+    <button class="tab" role="tab" id="tab-ask" aria-selected="false" aria-controls="view-ask" tabindex="-1" data-view="ask">이 페이지</button>
+    <button class="tab" role="tab" id="tab-settings" aria-selected="false" aria-controls="view-settings" tabindex="-1" data-view="settings">설정</button>
+  </nav>
+
+  <!-- Confluence AI 검색 -->
+  <section class="view card" id="view-confluence" role="tabpanel" aria-labelledby="tab-confluence">
+    <form id="cf-form" class="search-box" role="search">
+      <svg class="search-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12.8 12.8l4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <input id="cf-input" type="text" placeholder="리트리버에게 물어보세요" aria-label="질문" autocomplete="off" />
+      <button type="submit" id="cf-btn">검색</button>
+    </form>
+    <div class="busy-bar" aria-hidden="true"></div>
+    <div class="row options">
+      <label class="check"><input type="checkbox" id="cf-opt-ai" /> AI 요약도 생성 <span class="muted">(+3~4초)</span></label>
+    </div>
+    <p id="cf-status" class="meta" role="status" aria-live="polite"></p>
+
+    <div id="cf-setup" class="notice hidden">
+      <p><b>Confluence 주소가 아직 없습니다.</b> 설정에서 사내 위키 주소를 입력하면 바로 검색할 수 있습니다.</p>
+      <button type="button" id="cf-go-settings" class="secondary">설정 열기</button>
+    </div>
+
+    <div id="cf-empty" class="empty">
+      <div class="empty-hello"><img src="icons/icon-48.png" width="40" height="40" alt="" /><p>궁금한 걸 물어보면, 문서에서 답이 적힌 문장을 <b>그대로 물어 올게요.</b></p></div>
+      <p class="empty-title">이렇게 물어볼 수 있어요</p>
+      <div class="chips">
+        <button type="button" class="chip">출장비 정산은 언제까지 해야 해?</button>
+        <button type="button" class="chip">VPN 접속 주소 알려줘</button>
+        <button type="button" class="chip">7천만원 구매는 누가 최종 결재해?</button>
+      </div>
+      <p class="muted small">답변은 문서 원문 문장 그대로 보여 주고, 출처 문서를 함께 표시합니다.</p>
+    </div>
+
+    <div id="cf-answer" aria-live="polite"></div>
+    <ol id="cf-results" class="results"></ol>
+  </section>
+
+  <!-- 검색 -->
+  <section class="view card hidden" id="view-search" role="tabpanel" aria-labelledby="tab-search">
+    <form id="search-form" class="row">
+      <input id="search-input" type="text" placeholder="예: 지난주에 본 연차 신청 방법 페이지" autocomplete="off" />
+      <button type="submit" id="btn-search">검색</button>
+    </form>
+    <div class="row options">
+      <label><input type="checkbox" id="opt-include-page" checked /> 현재 탭 내용도 비교</label>
+      <label><input type="checkbox" id="opt-use-gen" /> 생성 모델로 결과 요약</label>
+      <span class="target">대상 탭: <span id="target-tab-label">(없음)</span></span>
+    </div>
+    <div id="page-result"></div>
+    <ol id="results" class="results"></ol>
+    <div id="summary-wrap" class="hidden">
+      <h2>요약 <button id="btn-stop-summary" class="small secondary">중지</button></h2>
+      <div id="summary" class="answer"></div>
+    </div>
+  </section>
+
+  <!-- 페이지 질문 -->
+  <section class="view card hidden" id="view-ask" role="tabpanel" aria-labelledby="tab-ask">
+    <p class="hint">
+      대상 탭: <b id="ask-target-label">(없음)</b><br />
+      질문할 페이지에서 확장 아이콘을 한 번 클릭하면 그 탭이 대상이 됩니다(activeTab 권한).
+    </p>
+    <form id="ask-form" class="row">
+      <input id="ask-input" type="text" placeholder="예: 이 문서의 신청 마감일은?" autocomplete="off" />
+      <button type="submit" id="btn-ask">질문</button>
+      <button type="button" id="btn-stop-ask" class="secondary">중지</button>
+    </form>
+    <details>
+      <summary>모델에 들어간 페이지 텍스트 보기</summary>
+      <pre id="ask-context" class="context"></pre>
+    </details>
+    <div id="ask-answer" class="answer"></div>
+  </section>
+
+  <!-- 설정 -->
+  <section class="view card hidden" id="view-settings" role="tabpanel" aria-labelledby="tab-settings">
+    <h2>Confluence 연결</h2>
+    <p class="hint">처음 한 번만 설정하면 됩니다. 회사 Confluence 주소를 넣고 저장하세요.</p>
+    <form id="cf-settings-form" class="settings">
+      <label>Confluence 주소 (Server/DC)
+        <input name="baseUrl" type="text" placeholder="https://wiki.company.local" />
+      </label>
+      <label>검색할 공간 키 (쉼표 구분, 비우면 전체)
+        <input name="spaces" type="text" placeholder="HR,IT" />
+      </label>
+      <label>개인 액세스 토큰 (선택, 비우면 로그인 세션 사용)
+        <input name="token" type="password" autocomplete="off" />
+      </label>
+      <label>사내 용어집 (선택)
+        <textarea name="synonyms" rows="4" spellcheck="false" placeholder="한 줄에 같은 뜻의 말을 쉼표로&#10;예) 아들, 자녀&#10;장가, 결혼, 혼인"></textarea>
+      </label>
+      <p class="hint">문서에 쓰는 말과 사람들이 묻는 말이 다를 때 적어 두면 함께 찾습니다. 이 PC에만 저장됩니다.</p>
+      <label>재정렬 모델 파일명 (models/ 기준)
+        <input name="rerankModel" type="text" />
+      </label>
+      <label class="check"><input name="aiSummary" type="checkbox" /> AI 요약 기본으로 켜기</label>
+      <div class="row"><button type="submit">저장하고 검색 시작</button></div>
+      <p class="hint save-status" id="cf-save-status" role="status" aria-live="polite"></p>
+      <p class="hint">저장할 때 해당 Confluence 주소에 대한 접근 권한을 한 번 묻습니다. 토큰은 이 PC의 확장 저장소에만 보관됩니다.</p>
+    </form>
+    <details class="advanced">
+      <summary>고급 설정 (모델·방문기록)</summary>
+    <form id="settings-form" class="settings">
+        <label>생성 모델 파일명 (models/ 기준. gguf-split은 첫 조각, .001 조각은 .001을 뺀 이름)
+          <input name="genModel" type="text" />
+        </label>
+        <label>임베딩 모델 파일명 (models/ 기준. gguf-split은 첫 조각, .001 조각은 .001을 뺀 이름)
+          <input name="embModel" type="text" />
+        </label>
+        <label>임베딩 pooling_type (모르면 auto)
+          <select name="poolingType">
+            <option value="">auto (GGUF 메타데이터)</option>
+            <option value="mean">mean</option>
+            <option value="cls">cls</option>
+            <option value="last">last</option>
+          </select>
+        </label>
+        <label>n_threads (0 = 자동)
+          <input name="nThreads" type="number" min="0" max="32" />
+        </label>
+        <label>생성 모델 n_ctx (최대 2048)
+          <input name="nCtx" type="number" min="256" max="2048" step="128" />
+        </label>
+        <label>임베딩 모델 n_ctx (최대 2048)
+          <input name="embCtx" type="number" min="128" max="2048" step="128" />
+        </label>
+        <label>출력 토큰 상한 (max_tokens)
+          <input name="maxTokens" type="number" min="16" max="512" />
+        </label>
+        <label>방문기록 기간 (일)
+          <input name="historyDays" type="number" min="1" max="365" />
+        </label>
+        <label>방문기록 최대 건수 (최대 5000)
+          <input name="maxHistory" type="number" min="100" max="5000" step="100" />
+        </label>
+        <label class="check"><input name="useGen" type="checkbox" /> 생성 모델 사용 (끄면 임베딩 검색만)</label>
+        <label class="check"><input name="autoLoad" type="checkbox" /> 필요한 모델 자동 로드 (재정렬 모델은 시작 시, 나머지는 해당 기능을 처음 쓸 때)</label>
+        <div class="row">
+          <button type="submit">저장</button>
+          <button type="button" id="btn-reset-settings" class="secondary">기본값</button>
+        </div>
+        <p class="hint">모델 파일명·n_threads·n_ctx·pooling 변경은 저장 후 "모델 로드"를 다시 눌러야 적용됩니다.
+          임베딩 모델이나 기간을 바꾸면 인덱스는 다음 업데이트 때 자동으로 재구축됩니다.</p>
+      </form>
+    </details>
+  </section>
+
+  <footer id="footer"></footer>
+</body>
+</html>

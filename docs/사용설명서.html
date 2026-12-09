@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>리트리버 사용설명서</title>
+<link rel="icon" href="../icons/icon-32.png" />
+<style>
+  :root {
+    --bg: #f5f6f8; --surface: #fff; --surface-2: #f0f2f6;
+    --text: #1b2230; --text-2: #4a5468; --muted: #5f6b80;
+    --line: #dfe3ea; --accent: #1428a0; --accent-weak: #e9ecf8; --accent-line: #c2caec;
+    --ok: #1a7f4b; --warn: #a15c00; --danger: #b42318;
+    font-family: "Segoe UI", "Malgun Gothic", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  ::selection { background: #cddafb; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-size: 15px; line-height: 1.7; }
+  .page { max-width: 880px; margin: 0 auto; padding: 40px 24px 64px; }
+  a { color: var(--accent); text-underline-offset: 3px; }
+
+  .cover { display: flex; gap: 20px; align-items: center; padding: 28px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+  .cover img { width: 88px; height: 88px; flex: none; }
+  .cover h1 { margin: 0 0 4px; font-size: 26px; line-height: 1.3; }
+  .cover p { margin: 0; color: var(--text-2); }
+
+  nav.toc { margin: 20px 0 8px; padding: 16px 20px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+  nav.toc ol { margin: 0; padding-left: 20px; columns: 2; column-gap: 32px; }
+  nav.toc li { margin: 2px 0; break-inside: avoid; }
+  nav.toc a { color: var(--text); text-decoration: none; }
+  nav.toc a:hover { color: var(--accent); text-decoration: underline; }
+
+  h2 { font-size: 21px; margin: 48px 0 12px; padding-top: 8px; scroll-margin-top: 16px; }
+  h3 { font-size: 16px; margin: 26px 0 8px; }
+  p, li { max-width: 70ch; }
+  .lead { font-size: 16px; color: var(--text-2); max-width: none; }
+
+  .points { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 16px 0; padding: 0; list-style: none; }
+  .points li { padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; max-width: none; }
+  .points b { display: block; margin-bottom: 2px; }
+
+  ol.steps { counter-reset: s; list-style: none; padding: 0; margin: 12px 0; }
+  ol.steps > li { counter-increment: s; position: relative; padding: 0 0 14px 40px; max-width: none; }
+  ol.steps > li::before { content: counter(s); position: absolute; left: 0; top: 1px; width: 26px; height: 26px; border-radius: 50%;
+    background: var(--accent); color: #fff; font-weight: 700; font-size: 13px; display: grid; place-items: center; }
+
+  figure { margin: 18px 0; }
+  figure img { display: block; max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface);
+    box-shadow: 0 1px 2px rgba(23,34,56,.06), 0 4px 16px rgba(23,34,56,.06); }
+  figcaption { margin-top: 8px; font-size: 13px; color: var(--muted); max-width: 70ch; }
+  .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; align-items: start; }
+  .shots figure { margin: 0; }
+  .shots img { width: 100%; max-width: 300px; }
+  .single { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 20px; align-items: start; }
+  .single figcaption { margin-top: 4px; font-size: 14px; color: var(--text-2); }
+  @media (max-width: 640px) { .single { grid-template-columns: 1fr; } }
+
+  .callout { margin: 16px 0; padding: 12px 16px; border-radius: 10px; border: 1px solid var(--accent-line); background: var(--accent-weak); }
+  .callout.warn { border-color: #f1d3a8; background: #fdf6ec; }
+  .callout p { margin: 0; }
+
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; font-size: 14px; }
+  th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: var(--surface-2); font-weight: 600; color: var(--text-2); }
+  tr:last-child td { border-bottom: 0; }
+  td:first-child { white-space: nowrap; }
+  .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; vertical-align: 1px; }
+  kbd, code { font-family: Consolas, "D2Coding", monospace; font-size: 13px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; }
+
+  footer { margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+
+  @media (max-width: 640px) { .points { grid-template-columns: 1fr; } nav.toc ol { columns: 1; } .cover { flex-direction: column; text-align: center; } }
+  @media print {
+    body { background: #fff; font-size: 12.5px; }
+    .page { padding: 0; max-width: none; }
+    .cover, nav.toc, .points li, table, figure img { box-shadow: none; }
+    h2 { break-before: page; margin-top: 0; }
+    h2.first { break-before: auto; }
+    figure, .callout, table, ol.steps > li { break-inside: avoid; }
+    a { color: var(--text); text-decoration: none; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="cover">
+    <img src="../icons/icon-256.png" alt="리트리버 아이콘" />
+    <div>
+      <h1>리트리버 사용설명서</h1>
+      <p>사내 위키(Confluence)에 자연어로 물어보면, 이 PC 안에서만 동작하는 AI가 관련 문서를 찾고 답이 되는 문장을 원문 그대로 보여 줍니다.</p>
+    </div>
+  </header>
+
+  <nav class="toc" aria-label="목차">
+    <ol>
+      <li><a href="#about">한눈에 보기</a></li>
+      <li><a href="#install">설치</a></li>
+      <li><a href="#setup">처음 설정</a></li>
+      <li><a href="#search">검색하기</a></li>
+      <li><a href="#tips">잘 묻는 요령</a></li>
+      <li><a href="#ai">AI 요약</a></li>
+      <li><a href="#screen">화면 구성과 상태 표시</a></li>
+      <li><a href="#other">방문기록 · 이 페이지 질문</a></li>
+      <li><a href="#trouble">문제 해결</a></li>
+      <li><a href="#privacy">보안과 개인정보</a></li>
+      <li><a href="#spec">권장 사양</a></li>
+    </ol>
+  </nav>
+
+  <h2 id="about" class="first">1. 한눈에 보기</h2>
+  <p class="lead">Confluence를 보다가 옆 패널에 질문하면, 답이 적힌 문장과 출처 문서가 바로 나옵니다.</p>
+  <ul class="points">
+    <li><b>인터넷 없이 동작</b>AI 모델이 이 PC의 CPU에서만 돌아갑니다. 질문과 문서 내용이 외부로 나가지 않습니다.</li>
+    <li><b>원문 그대로 답변</b>AI가 지어낸 문장이 아니라, 문서에 실제로 적힌 문장과 표 행을 보여 줍니다.</li>
+    <li><b>출처 확인</b>답변마다 출처 문서가 붙고, 누르면 해당 페이지가 열립니다.</li>
+  </ul>
+  <figure>
+    <img src="guide-img/09-wide.png" alt="넓은 화면에서 질문과 핵심 답변, 결과 목록이 보이는 모습" width="1100" />
+    <figcaption>넓은 화면(새 탭)으로 연 모습. 평소에는 Confluence 옆에 좁은 패널로 띄워 씁니다.</figcaption>
+  </figure>
+
+  <h2 id="install">2. 설치</h2>
+  <p>보통은 담당자가 배포한 폴더를 받아 한 번만 설치합니다.</p>
+  <ol class="steps">
+    <li>배포받은 <code>edge-local-llm</code> 폴더를 PC의 고정 위치에 둡니다. 예: <code>C:\extensions\edge-local-llm</code> (폴더를 옮기거나 지우면 확장이 사라집니다)</li>
+    <li>Edge 주소창에 <code>edge://extensions</code>를 입력합니다.</li>
+    <li>왼쪽 아래 <b>개발자 모드</b>를 켜고 <b>압축 풀린 항목 로드</b>로 그 폴더를 선택합니다.</li>
+    <li>툴바의 퍼즐 모양 아이콘에서 <b>리트리버</b>을 고정합니다.</li>
+  </ol>
+  <div class="callout warn"><p>설치 후 Edge가 “개발자 모드에서 확장 사용 해제” 안내를 띄울 수 있습니다. 회사에서 직접 배포하는 확장이라 나타나는 일반 안내입니다. <b>“확장 사용 해제”를 누르면 꺼지니</b> “나중에”를 누르세요.</p></div>
+
+  <h2 id="setup">3. 처음 설정 (1분)</h2>
+  <ol class="steps">
+    <li>Confluence 페이지를 연 상태에서 툴바의 <b>리트리버</b> 아이콘을 누릅니다. 오른쪽에 패널이 열립니다.</li>
+    <li>처음에는 Confluence 주소가 없다는 안내가 나옵니다. <b>설정 열기</b>를 누릅니다.</li>
+    <li><b>Confluence 주소</b>에 사내 위키 주소를 넣고 <b>저장하고 검색 시작</b>을 누릅니다. 저장되면 자동으로 검색 화면으로 돌아옵니다.</li>
+    <li>Edge가 “이 주소에 접근을 허용할까요?”라고 한 번 묻습니다. <b>허용</b>을 누르면 끝입니다.</li>
+  </ol>
+  <div class="shots">
+    <figure><img src="guide-img/01-first-run.png" alt="Confluence 주소가 없다는 안내와 설정 열기 버튼" width="400" /><figcaption>처음 실행: 주소를 넣으라는 안내.</figcaption></figure>
+    <figure><img src="guide-img/02-settings-confluence.png" alt="설정 탭의 Confluence 주소, 공간 키, 토큰 입력 칸" width="400" /><figcaption>설정 탭 아래쪽 Confluence 항목. 공간 키와 토큰은 비워 둬도 됩니다.</figcaption></figure>
+  </div>
+  <div class="callout"><p><b>로그인은 따로 하지 않아도 됩니다.</b> Edge에서 Confluence에 로그인되어 있으면 그 로그인을 그대로 씁니다. 로그인이 풀려 있으면 패널에 “로그인 페이지 열기” 링크가 나옵니다.</p></div>
+
+  <h2 id="search">4. 검색하기</h2>
+  <ol class="steps">
+    <li>입력창에 평소 말하듯 질문하고 <kbd>Enter</kbd>를 누릅니다. 예시 질문을 눌러 봐도 됩니다.</li>
+    <li>약 0.3초 뒤 Confluence에서 찾은 후보가 <b>흐리게</b> 먼저 보입니다. 이때 AI가 본문을 읽고 순서를 다시 매깁니다.</li>
+    <li>4~5초 뒤 <b>핵심 답변(문서 원문)</b>과 <b>출처</b>, 접혀 있는 <b>다른 후보 줄 2개</b>, 관련 문서 5개가 나옵니다. 답을 준 문서에는 <b>답변 출처</b> 표시와 수정일이 붙습니다.</li>
+    <li>결과 카드나 출처를 누르면 해당 Confluence 문서가 열립니다. 문서를 보면서 패널에서 이어서 물어보세요.</li>
+  </ol>
+  <div class="shots">
+    <figure><img src="guide-img/03-ready.png" alt="검색 준비됨 상태와 예시 질문" width="400" /><figcaption>준비 완료. 상단 초록 점은 “검색 준비됨”이라는 뜻입니다.</figcaption></figure>
+    <figure><img src="guide-img/04-searching.png" alt="흐리게 표시된 1차 결과와 진행 막대" width="400" /><figcaption>검색 중: 1차 결과를 먼저 보여 주고, 입력창 아래 막대가 움직입니다.</figcaption></figure>
+    <figure><img src="guide-img/05-answer.png" alt="핵심 답변 상자와 출처 링크, 결과 목록" width="400" /><figcaption>완료: “7천만원 구매” 질문에 금액 구간 표에서 “전결권자: CFO” 행을 찾아 보여 줍니다.</figcaption></figure>
+  </div>
+
+  <h2 id="tips">5. 잘 묻는 요령</h2>
+  <table>
+    <thead><tr><th>이렇게</th><th>이유</th></tr></thead>
+    <tbody>
+      <tr><td>핵심 명사를 넣기</td><td>“출장비 정산 기한”처럼 문서에 나올 법한 단어가 있으면 정확도가 크게 올라갑니다.</td></tr>
+      <tr><td>숫자는 그대로</td><td>“7천만원 구매”, “입사 6년차”처럼 쓰면 표의 금액·근속 구간에서 맞는 행을 골라 줍니다.</td></tr>
+      <tr><td>시점 표현 쓰기</td><td>“올해”, “작년”, “최근 바뀐”을 넣으면 해당 연도 문서나 최신 개정판을 우선합니다.</td></tr>
+      <tr><td>공간 좁히기</td><td>설정의 <b>검색할 공간 키</b>에 HR, IT처럼 넣으면 비슷한 문서가 많은 위키에서도 잘 찾습니다.</td></tr>
+      <tr><td>안 찾아지면 사내 용어집</td><td>문서에는 “자녀 결혼”이라고 적혀 있는데 “아들 장가”로 물으면 못 찾습니다. 설정의 <b>사내 용어집</b>에 <code>아들, 자녀</code>, <code>장가, 결혼, 혼인</code>처럼 한 줄에 같은 뜻의 말을 쉼표로 적어 두면 함께 찾습니다. 결과가 0건일 때 나오는 <b>사내 용어집 열기</b> 버튼으로 바로 갈 수 있습니다.</td></tr>
+      <tr><td>답이 이상하면 출처 확인</td><td>핵심 답변은 원문 문장이지만, 고른 줄이나 문서가 다를 수 있습니다. <b>다른 후보 줄 2개 보기</b>를 펼쳐 보고, 아래 목록의 2~3위 문서와 수정일도 확인해 보세요. 처음 보는 질문으로 시험했을 때 1등 줄만 보면 답이 있는 비율이 0.5~0.6대였고, 후보 줄 2개까지 보면 0.65~0.7대로 올랐습니다.</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="ai">6. AI 요약 (선택)</h2>
+  <p><b>AI 요약도 생성</b>을 켜면 핵심 답변 아래에 AI가 쓴 짧은 요약이 붙습니다. 처음 한 번은 요약용 모델을 불러오느라 몇 초 더 걸리고, 이후 질문마다 3~4초가 추가됩니다.</p>
+  <p>요약이 질문을 되풀이하거나 문서에 없는 숫자를 쓰면 <b>자동으로 숨기고</b> “원문과 맞지 않아 숨겼습니다”라고 알려 줍니다. 필요하면 펼쳐 볼 수 있습니다. 정확한 내용은 늘 위의 원문 문장을 기준으로 하세요.</p>
+  <figure class="single"><img src="guide-img/06-ai-summary.png" alt="AI 요약 옵션을 켠 결과 화면" width="400" /><figcaption>AI 요약을 켠 경우. 이 질문에서는 요약이 원문과 맞지 않아 접혀 있고, 원문 답변(병원 이름·전화번호)이 먼저 보입니다.</figcaption></figure>
+
+  <h2 id="screen">7. 화면 구성과 상태 표시</h2>
+  <div class="shots">
+    <figure><img src="guide-img/07-status-detail.png" alt="상태 카드를 펼친 모습: 모델별 진행률" width="400" /><figcaption>상단 상태 줄을 누르면 모델별 준비 상태와 진행률이 펼쳐집니다.</figcaption></figure>
+    <div>
+      <table>
+        <thead><tr><th>상태 줄</th><th>뜻</th></tr></thead>
+        <tbody>
+          <tr><td><span class="dot" style="background:var(--ok)"></span>검색 준비됨</td><td>바로 검색할 수 있습니다.</td></tr>
+          <tr><td><span class="dot" style="background:var(--accent)"></span>준비 중</td><td>모델을 불러오는 중입니다. 보통 몇 초 걸립니다.</td></tr>
+          <tr><td><span class="dot" style="background:var(--warn)"></span>재정렬 모델 없음</td><td>기본 검색만 됩니다. 모델 파일이 빠졌는지 담당자에게 확인하세요.</td></tr>
+        </tbody>
+      </table>
+      <p>탭은 네 개입니다.</p>
+      <ul>
+        <li><b>Confluence</b>: 사내 위키 검색 (기본)</li>
+        <li><b>방문기록</b>: 내가 본 페이지 중에서 찾기</li>
+        <li><b>이 페이지</b>: 지금 보고 있는 페이지에 대해 질문</li>
+        <li><b>설정</b>: 주소·공간·모델 설정</li>
+      </ul>
+      <p>패널 오른쪽 위의 <b>새 탭으로</b>를 누르면 넓은 화면으로 엽니다.</p>
+    </div>
+  </div>
+
+  <h2 id="other">8. 방문기록 검색 · 이 페이지 질문</h2>
+  <h3>방문기록</h3>
+  <p>최근 30일 동안 본 페이지의 제목과 주소에서 뜻이 비슷한 것을 찾아 줍니다. 탭을 처음 열 때 방문기록 색인을 만들며, 처음 한 번은 몇 분 걸릴 수 있습니다. 이후에는 새로 본 페이지만 추가합니다.</p>
+  <h3>이 페이지</h3>
+  <p>질문할 페이지에서 툴바 아이콘을 한 번 누른 뒤 <b>이 페이지</b> 탭에서 질문합니다. 페이지 앞부분 2,000자를 읽고 답합니다. 다른 페이지로 이동했다면 그 페이지에서 아이콘을 다시 누르세요.</p>
+
+  <h2 id="trouble">9. 문제 해결</h2>
+  <table>
+    <thead><tr><th>증상</th><th>해결</th></tr></thead>
+    <tbody>
+      <tr><td>“로그인/권한 필요”</td><td>함께 나오는 <b>Confluence 로그인 페이지 열기</b>를 눌러 로그인한 뒤 다시 검색합니다. SSO가 막혀 있으면 설정에 개인 액세스 토큰을 넣습니다.</td></tr>
+      <tr><td>“관련 문서를 찾지 못했어요”</td><td>다른 말로 묻거나 공간 키가 맞는지 확인합니다. 문서가 다른 표현을 쓴다면 설정의 <b>사내 용어집</b>에 같은 뜻의 말을 적어 둡니다.</td></tr>
+      <tr><td>“접근 권한이 없습니다”</td><td>설정 탭에서 <b>저장하고 검색 시작</b>을 다시 누르고, Edge가 묻는 접근을 <b>허용</b>합니다.</td></tr>
+      <tr><td>“Confluence 접속 실패”</td><td>주소 오타, 사내망 연결(VPN)을 확인합니다.</td></tr>
+      <tr><td>상태 줄이 계속 “준비 중”</td><td>상태 줄을 펼쳐 실패한 모델이 있는지 봅니다. “모델 파일 없음”이면 배포 폴더의 <code>models</code> 안 파일이 빠진 것입니다.</td></tr>
+      <tr><td>검색이 느림</td><td>무거운 프로그램이나 탭을 닫습니다. AI 요약을 끄면 3~4초 빨라집니다. 방문기록 색인을 만드는 동안에는 잠시 느릴 수 있습니다(검색 중에는 색인이 자동으로 멈춤).</td></tr>
+      <tr><td>엉뚱한 문서가 1위</td><td>질문에 핵심 단어를 더 넣거나, 설정에서 공간 키로 범위를 좁힙니다. 아래 목록의 다른 문서도 확인하세요.</td></tr>
+    </tbody>
+  </table>
+  <figure class="single"><img src="guide-img/08-login-needed.png" alt="로그인 필요 안내와 로그인 페이지 열기 링크" width="400" /><figcaption>로그인이 풀려 있을 때의 안내.</figcaption></figure>
+
+  <h2 id="privacy">10. 보안과 개인정보</h2>
+  <ul>
+    <li>AI 모델은 확장 폴더 안에 있고 <b>이 PC의 CPU에서만</b> 실행됩니다. 인터넷이나 외부 AI 서비스로 아무것도 보내지 않습니다.</li>
+    <li>네트워크 요청은 <b>설정한 Confluence 주소</b>로만 나가며, Confluence의 기존 권한이 그대로 적용됩니다. 볼 권한이 없는 문서는 검색되지 않습니다.</li>
+    <li>개인 액세스 토큰을 넣으면 이 PC의 확장 저장소에만 보관됩니다. 공용 PC에서는 토큰 대신 로그인 세션을 쓰세요.</li>
+    <li>방문기록 색인은 이 PC의 브라우저 저장소(IndexedDB)에만 저장됩니다.</li>
+  </ul>
+
+  <h2 id="spec">11. 권장 사양</h2>
+  <table>
+    <thead><tr><th>항목</th><th>권장</th><th>참고</th></tr></thead>
+    <tbody>
+      <tr><td>Edge</td><td>최신 버전 (116 이상)</td><td>최신일수록 빠릅니다.</td></tr>
+      <tr><td>메모리</td><td>8GB 이상 (16GB 권장)</td><td>Confluence 검색만 쓰면 브라우저 전체 약 0.9GB, AI 요약까지 쓰면 약 1.3GB입니다.</td></tr>
+      <tr><td>CPU</td><td>4코어 이상</td><td>4스레드 기준 검색 1회 약 4~5초입니다(Confluence 응답 속도에 따라 달라짐).</td></tr>
+      <tr><td>디스크</td><td>약 600MB</td><td>Confluence 검색만 쓰면 약 170MB입니다.</td></tr>
+    </tbody>
+  </table>
+
+  <footer>
+    리트리버 v1.4 · 화면은 가상 Confluence(테스트 베드) 데이터로 찍었습니다. 실제 사내 문서에서는 내용과 결과가 다릅니다.
+  </footer>
+</div>
+</body>
+</html>

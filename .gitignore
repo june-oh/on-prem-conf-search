@@ -1,0 +1,11 @@
+# 크기가 커서 저장소에 넣지 않는다. scripts/setup.sh|ps1 로 받는다.
+/models/*
+!/models/.gitkeep
+!/models/SHA256SUMS.txt
+/wllama/*
+!/wllama/.gitkeep
+/.cache/
+# 작업 부산물
+*.part
+.DS_Store
+Thumbs.db

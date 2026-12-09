@@ -1,0 +1,494 @@
+[
+  {
+    "qid": "H2-01",
+    "question": "몸이 아파서 열하루째부터 30일째까지 쉬면 월급은 얼마나 받아?",
+    "gold": [
+      "1004"
+    ],
+    "answer_facts": [
+      "70% 지급"
+    ],
+    "type": "table",
+    "space": "HR"
+  },
+  {
+    "qid": "H2-02",
+    "question": "아들 장가가면 회사에서 축의금 얼마 줘?",
+    "gold": [
+      "1007"
+    ],
+    "answer_facts": [
+      "30만 원"
+    ],
+    "type": "table",
+    "space": "HR"
+  },
+  {
+    "qid": "H2-03",
+    "question": "쌍둥이 낳으면 애 낳기 전후로 총 며칠 쉴 수 있어?",
+    "gold": [
+      "1040",
+      "91007"
+    ],
+    "answer_facts": [
+      "120일"
+    ],
+    "type": "attachment",
+    "space": "HR"
+  },
+  {
+    "qid": "H2-04",
+    "question": "신입 수습 딱지 떼는 평가는 입사하고 언제 봐?",
+    "gold": [
+      "1026",
+      "91003"
+    ],
+    "answer_facts": [
+      "입사 후 3개월 시점"
+    ],
+    "type": "attachment",
+    "space": "HR"
+  },
+  {
+    "qid": "H2-05",
+    "question": "점수 받고 나서 억울하면 며칠 안에 항의해야 돼?",
+    "gold": [
+      "1030"
+    ],
+    "answer_facts": [
+      "5영업일 이내"
+    ],
+    "type": "paraphrase",
+    "space": "HR"
+  },
+  {
+    "qid": "H2-06",
+    "question": "예전엔 못 쓴 연차를 다음 해로 최대 며칠까지 넘길 수 있었어?",
+    "gold": [
+      "1002"
+    ],
+    "answer_facts": [
+      "최대 5일"
+    ],
+    "type": "date",
+    "space": "HR"
+  },
+  {
+    "qid": "H2-07",
+    "question": "근속 5년 되면 특별 휴가 가라고 얼마 쥐여줘?",
+    "gold": [
+      "1042"
+    ],
+    "answer_facts": [
+      "50만 원"
+    ],
+    "type": "table",
+    "space": "HR"
+  },
+  {
+    "qid": "H2-08",
+    "question": "2025년까지는 팀 회식 1인당 얼마까지 쓸 수 있었어?",
+    "gold": [
+      "1019"
+    ],
+    "answer_facts": [
+      "2만 5천 원"
+    ],
+    "type": "date",
+    "space": "HR"
+  },
+  {
+    "qid": "H2-09",
+    "question": "디자이너가 맥북 신청하면 누가 승인해줘?",
+    "gold": [
+      "2009"
+    ],
+    "answer_facts": [
+      "본부장"
+    ],
+    "type": "table",
+    "space": "IT"
+  },
+  {
+    "qid": "H2-10",
+    "question": "내 폰이 안드로이드 11인데 회사 메일 앱 설치돼?",
+    "gold": [
+      "2040",
+      "92013"
+    ],
+    "answer_facts": [
+      "Android 12 이상"
+    ],
+    "type": "attachment",
+    "space": "IT"
+  },
+  {
+    "qid": "H2-11",
+    "question": "복도 감시카메라 녹화 영상은 며칠 지나면 지워져?",
+    "gold": [
+      "2030"
+    ],
+    "answer_facts": [
+      "30일"
+    ],
+    "type": "table",
+    "space": "IT"
+  },
+  {
+    "qid": "H2-12",
+    "question": "올해 9월 가짜 메일 훈련에서 몇 퍼센트가 속아서 눌렀어?",
+    "gold": [
+      "2033"
+    ],
+    "answer_facts": [
+      "7.8%"
+    ],
+    "type": "paraphrase",
+    "space": "IT"
+  },
+  {
+    "qid": "H2-13",
+    "question": "2023년 규정에서는 비밀번호를 며칠마다 바꿔야 했어?",
+    "gold": [
+      "2007"
+    ],
+    "answer_facts": [
+      "90일"
+    ],
+    "type": "date",
+    "space": "IT"
+  },
+  {
+    "qid": "H2-14",
+    "question": "피그마 유료 구독 언제 만료돼?",
+    "gold": [
+      "2048",
+      "92016"
+    ],
+    "answer_facts": [
+      "2027-01-31"
+    ],
+    "type": "attachment",
+    "space": "IT"
+  },
+  {
+    "qid": "H2-15",
+    "question": "쓰던 노트북 돌려주러 어디로 가야 돼?",
+    "gold": [
+      "2010"
+    ],
+    "answer_facts": [
+      "본관 2층 자산실"
+    ],
+    "type": "paraphrase",
+    "space": "IT"
+  },
+  {
+    "qid": "H2-16",
+    "question": "예산 항목끼리 1천만 원 돌려쓰려면 누구 도장 받아야 돼?",
+    "gold": [
+      "3027"
+    ],
+    "answer_facts": [
+      "본부장"
+    ],
+    "type": "table",
+    "space": "FIN"
+  },
+  {
+    "qid": "H2-17",
+    "question": "카드 쓴 거 해명 안 하고 해를 넘기면 내년 1월 한도가 어떻게 돼?",
+    "gold": [
+      "3033"
+    ],
+    "answer_facts": [
+      "50% 축소"
+    ],
+    "type": "paraphrase",
+    "space": "FIN"
+  },
+  {
+    "qid": "H2-18",
+    "question": "저절로 연장되는 계약은 해지 기한 놓치지 않게 알림을 며칠 전부터 걸어둬야 해?",
+    "gold": [
+      "3042",
+      "93013"
+    ],
+    "answer_facts": [
+      "만료 90일 전"
+    ],
+    "type": "attachment",
+    "space": "FIN"
+  },
+  {
+    "qid": "H2-19",
+    "question": "휴가철에 제주로 출장 가면 숙박 한도를 얼마나 더 쳐줘?",
+    "gold": [
+      "3011"
+    ],
+    "answer_facts": [
+      "20%"
+    ],
+    "type": "paraphrase",
+    "space": "FIN"
+  },
+  {
+    "qid": "H2-20",
+    "question": "거래처 접대비로 얼마 넘게 쓰면 미리 신청서부터 내야 돼?",
+    "gold": [
+      "3036",
+      "93010"
+    ],
+    "answer_facts": [
+      "건당 30만원"
+    ],
+    "type": "attachment",
+    "space": "FIN"
+  },
+  {
+    "qid": "H2-21",
+    "question": "외부 강사한테 사례비 줄 때 세금 몇 퍼센트 떼고 보내?",
+    "gold": [
+      "3044"
+    ],
+    "answer_facts": [
+      "소득세 3%"
+    ],
+    "type": "paraphrase",
+    "space": "FIN"
+  },
+  {
+    "qid": "H2-22",
+    "question": "2024년에 일본 출장 가면 하루 일비가 얼마였지?",
+    "gold": [
+      "3012"
+    ],
+    "answer_facts": [
+      "USD 60"
+    ],
+    "type": "date",
+    "space": "FIN"
+  },
+  {
+    "qid": "H2-23",
+    "question": "QA 서버에 넣어둔 테스트 데이터 언제 싹 날아가?",
+    "gold": [
+      "4011"
+    ],
+    "answer_facts": [
+      "매주 일요일 새벽 3시"
+    ],
+    "type": "table",
+    "space": "DEV"
+  },
+  {
+    "qid": "H2-24",
+    "question": "결제 쪽 기록은 얼마나 오래 남겨둬?",
+    "gold": [
+      "4046"
+    ],
+    "answer_facts": [
+      "5년"
+    ],
+    "type": "table",
+    "space": "DEV"
+  },
+  {
+    "qid": "H2-25",
+    "question": "운영 서버 컨테이너 안에 직접 들어가 명령 칠 수 있는 건 어느 쪽 사람들이야?",
+    "gold": [
+      "4038"
+    ],
+    "answer_facts": [
+      "SRE 그룹"
+    ],
+    "type": "paraphrase",
+    "space": "DEV"
+  },
+  {
+    "qid": "H2-26",
+    "question": "해킹 같은 보안 문제 터지면 메일 어디로 보내?",
+    "gold": [
+      "4040",
+      "94014"
+    ],
+    "answer_facts": [
+      "security@hanbit.local"
+    ],
+    "type": "attachment",
+    "space": "DEV"
+  },
+  {
+    "qid": "H2-27",
+    "question": "응답이 얼마나 굼떠져야 온콜한테 전화가 가?",
+    "gold": [
+      "4039",
+      "94013"
+    ],
+    "answer_facts": [
+      "p95 > 1s 5분 지속"
+    ],
+    "type": "attachment",
+    "space": "DEV"
+  },
+  {
+    "qid": "H2-28",
+    "question": "테이블 컬럼 없앨 때 한 번에 지우면 안 된다던데 어떤 순서로 해?",
+    "gold": [
+      "4015"
+    ],
+    "answer_facts": [
+      "코드에서 먼저 제거 후 다음 릴리즈에 DROP"
+    ],
+    "type": "paraphrase",
+    "space": "DEV"
+  },
+  {
+    "qid": "H2-29",
+    "question": "예전에 쓰던 오픈VPN 접속 서버 주소가 뭐였지?",
+    "gold": [
+      "4036"
+    ],
+    "answer_facts": [
+      "vpn.hanbit.co.kr"
+    ],
+    "type": "date",
+    "space": "DEV"
+  },
+  {
+    "qid": "H2-30",
+    "question": "스탠다드 쓰는 회사가 사람 한 명 더 늘리면 한 달에 얼마씩 더 내?",
+    "gold": [
+      "5001",
+      "95000"
+    ],
+    "answer_facts": [
+      "5,800원"
+    ],
+    "type": "attachment",
+    "space": "CS"
+  },
+  {
+    "qid": "H2-31",
+    "question": "돈 안 받고 시범 써보게 해주는 건 몇 명까지야?",
+    "gold": [
+      "5040",
+      "95009"
+    ],
+    "answer_facts": [
+      "사용자 10명 이하"
+    ],
+    "type": "attachment",
+    "space": "CS"
+  },
+  {
+    "qid": "H2-32",
+    "question": "요금 바뀐다고 안내받은 고객이 전화하려면 번호가 뭐야?",
+    "gold": [
+      "5032",
+      "95004"
+    ],
+    "answer_facts": [
+      "02-555-0123"
+    ],
+    "type": "attachment",
+    "space": "CS"
+  },
+  {
+    "qid": "H2-33",
+    "question": "시즌 비수기라 몇 달 쉬려는 고객, 서비스 멈춰두는 건 최대 얼마나 돼?",
+    "gold": [
+      "5009"
+    ],
+    "answer_facts": [
+      "최대 3개월"
+    ],
+    "type": "paraphrase",
+    "space": "CS"
+  },
+  {
+    "qid": "H2-34",
+    "question": "2025년에 스타터 요금이 얼마였지?",
+    "gold": [
+      "5000"
+    ],
+    "answer_facts": [
+      "29,000원"
+    ],
+    "type": "date",
+    "space": "CS"
+  },
+  {
+    "qid": "H2-35",
+    "question": "직접 팔지 않고 고객만 연결해준 파트너한테는 얼마나 챙겨줘?",
+    "gold": [
+      "5003"
+    ],
+    "answer_facts": [
+      "첫 해 계약금액의 8%"
+    ],
+    "type": "table",
+    "space": "CS"
+  },
+  {
+    "qid": "H2-36",
+    "question": "사무실 불이 나갔는데 고쳐주기까지 보통 얼마나 걸려?",
+    "gold": [
+      "6033"
+    ],
+    "answer_facts": [
+      "4시간"
+    ],
+    "type": "table",
+    "space": "GA"
+  },
+  {
+    "qid": "H2-37",
+    "question": "구로 본사 때 주차 정기권 한 달에 얼마였지?",
+    "gold": [
+      "6006"
+    ],
+    "answer_facts": [
+      "월 90,000원"
+    ],
+    "type": "date",
+    "space": "GA"
+  },
+  {
+    "qid": "H2-38",
+    "question": "지난 소방 대피 훈련에 총 몇 명이 참여했어?",
+    "gold": [
+      "6024",
+      "96014"
+    ],
+    "answer_facts": [
+      "148명"
+    ],
+    "type": "attachment",
+    "space": "GA"
+  },
+  {
+    "qid": "H2-39",
+    "question": "건물에 불 났을 때 24시간 받는 방재실 번호가 뭐야?",
+    "gold": [
+      "6023"
+    ],
+    "answer_facts": [
+      "내선 3999"
+    ],
+    "type": "table",
+    "space": "GA"
+  },
+  {
+    "qid": "H2-40",
+    "question": "밤 10시 넘어서까지 일하려면 몇 시까지 허락받아야 돼?",
+    "gold": [
+      "6048"
+    ],
+    "answer_facts": [
+      "당일 17시"
+    ],
+    "type": "table",
+    "space": "GA"
+  }
+]

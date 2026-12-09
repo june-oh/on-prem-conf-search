@@ -9,3 +9,4 @@
 *.part
 .DS_Store
 Thumbs.db
+/tests/results/

@@ -1,0 +1,1146 @@
+{
+ "space": {
+  "key": "DEV",
+  "name": "개발·DevOps"
+ },
+ "pages": [
+  {
+   "id": "4000",
+   "title": "개발 가이드 홈",
+   "created": "2023-01-10",
+   "lastModified": "2026-11-02",
+   "author": "최현우",
+   "labels": [
+    "가이드",
+    "index"
+   ],
+   "ancestors": [],
+   "body": "<h2>DEV 스페이스 소개</h2><p>개발본부 공용 위키입니다. 배포, 브랜치, 장애 대응, 환경 정보, 온보딩 문서가 여기에 모여 있어요. 문서 상단에 (구버전)이라고 적힌 페이지는 더 이상 유지보수하지 않으니 최신 문서를 찾아서 보세요.</p><ul><li>배포·브랜치·코드 리뷰 규칙</li><li>환경 정보 (dev / staging / QA / 운영)</li><li>장애 대응과 포스트모템</li><li>신규 개발자 온보딩</li><li>ADR / 기술 부채 / 릴리즈 노트</li></ul><p>문서 오너가 퇴사하거나 팀을 옮기면 DevOps 파트(devops@hanbit.local)로 오너십을 넘겨주세요.</p>",
+   "attachments": []
+  },
+  {
+   "id": "4001",
+   "title": "브랜치 전략 (Git-flow, 2025년까지 사용 · 구버전)",
+   "created": "2023-02-14",
+   "lastModified": "2025-12-19",
+   "author": "박지훈",
+   "labels": [
+    "브랜치",
+    "git",
+    "구버전"
+   ],
+   "ancestors": [
+    "개발 가이드",
+    "브랜치 전략"
+   ],
+   "body": "<h2>개요</h2><ac:structured-macro ac:name=\"warning\"><ac:rich-text-body><p>2026-01-05부로 trunk-based 방식으로 전환했습니다. 이 문서는 이력 보존용이며 신규 저장소에는 적용하지 마세요.</p></ac:rich-text-body></ac:structured-macro><p>우리 팀은 Git-flow를 변형해서 사용했습니다. 장기 브랜치는 <code>main</code>과 <code>develop</code> 두 개이고, 개발 통합 브랜치는 develop 이었습니다. 모든 feature 브랜치는 develop에서 따서 develop으로 머지합니다.</p><h2>브랜치 종류</h2><ul><li>main : 운영 배포된 코드만 존재</li><li>develop : 다음 릴리즈 후보를 쌓는 통합 브랜치</li><li>feature/OPS-1234-설명 : 기능 단위 작업</li><li>release/x.y.z : QA 기간 동안 유지, 끝나면 main과 develop에 머지</li><li>hotfix/x.y.z : 운영 긴급 수정, main에서 분기</li></ul><p>릴리즈 브랜치가 길어지면서 develop과 main 간 충돌이 잦았던 게 전환의 큰 이유였습니다.</p>",
+   "attachments": []
+  },
+  {
+   "id": "4002",
+   "title": "브랜치 전략 (Trunk-based, 2026)",
+   "created": "2025-12-22",
+   "lastModified": "2026-09-30",
+   "author": "박지훈",
+   "labels": [
+    "브랜치",
+    "git",
+    "trunk"
+   ],
+   "ancestors": [
+    "개발 가이드",
+    "브랜치 전략"
+   ],
+   "body": "<h2>2026년부터 적용되는 규칙</h2><p>이제 장기 브랜치는 <code>main</code> 하나뿐입니다. develop 브랜치는 2026-01-05에 삭제되었어요. 작업 브랜치의 수명은 최대 2영업일이고, 그보다 길어질 작업은 feature flag로 감싸서 미완성 상태로 main에 넣습니다.</p><h2>브랜치 이름</h2><ac:structured-macro ac:name=\"code\"><ac:parameter ac:name=\"language\">text</ac:parameter><ac:plain-text-body><![CDATA[feature/OPS-2210-coupon-limit\nfix/OPS-2301-null-pointer\nrelease/4.1   # 필요한 경우에만, 태그 기준으로 생성]]></ac:plain-text-body></ac:structured-macro><p>release 브랜치는 정말 필요할 때(모바일 앱 심사 등)만 만들고 main에서 태그 <code>v4.1.0</code> 기준으로 분기합니다. 핫픽스도 main에 먼저 머지한 뒤 cherry-pick 합니다.</p><ac:structured-macro ac:name=\"info\"><ac:rich-text-body><p>feature flag 사용법은 'Feature flag 사용 가이드' 문서를 참고하세요.</p></ac:rich-text-body></ac:structured-macro>",
+   "attachments": []
+  },
+  {
+   "id": "4003",
+   "title": "배포 절차 (Jenkins, 2023 구버전)",
+   "created": "2023-03-02",
+   "lastModified": "2025-11-20",
+   "author": "이도윤",
+   "labels": [
+    "배포",
+    "jenkins",
+    "구버전"
+   ],
+   "ancestors": [
+    "개발 가이드",
+    "배포 파이프라인"
+   ],
+   "body": "<h2>Jenkins 기반 운영 배포</h2><ac:structured-macro ac:name=\"warning\"><ac:rich-text-body><p>GitLab CI로 이관되어 더 이상 사용하지 않습니다. 새 절차는 '배포 절차 (GitLab CI, 2026)'를 보세요.</p></ac:rich-text-body></ac:structured-macro><p>배포는 Jenkins job <code>hanbit-deploy-prd</code>를 수동 실행하는 방식이었습니다. 빌드가 끝나면 파트장이 Jenkins 화면에서 'Proceed'를 눌러야 운영 반영이 시작됩니다. 정기 배포는 화요일, 목요일 저녁 8시에 진행했어요.</p><ol><li>feature 브랜치를 develop에 머지</li><li>release 브랜치 생성 후 hanbit-build-rel job 실행</li><li>QA 환경 배포 및 검증</li><li>파트장 승인 후 hanbit-deploy-prd 실행</li><li>배포 후 30분간 Grafana 모니터링</li></ol>",
+   "attachments": [
+    {
+     "id": "94000",
+     "title": "Jenkins_배포_절차_교육.pptx",
+     "mediaType": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+     "text": "슬라이드 1: Jenkins 배포 교육 (2023)\n슬라이드 2: Jenkins 마스터 서버는 jenkins.hanbit.local:8080 이며 agent 노드는 3대(jk-agent-01~03)\n슬라이드 3: 롤백은 hanbit-rollback job에 직전 빌드 번호를 입력해서 실행\n슬라이드 4: 빌드 보관 기간은 최근 50개"
+    }
+   ]
+  },
+  {
+   "id": "4004",
+   "title": "배포 절차 (GitLab CI, 2026)",
+   "created": "2026-01-12",
+   "lastModified": "2026-10-28",
+   "author": "이도윤",
+   "labels": [
+    "배포",
+    "gitlab-ci",
+    "파이프라인"
+   ],
+   "ancestors": [
+    "개발 가이드",
+    "배포 파이프라인"
+   ],
+   "body": "<h2>파이프라인 개요</h2><p>2026년부터 모든 서비스는 GitLab CI로 배포합니다. main에 머지되면 build, test, deploy-stg 스테이지가 자동으로 돌고, 운영 반영은 <code>deploy-prd</code> 잡을 사람이 직접 실행해야 합니다.</p><ac:structured-macro ac:name=\"code\"><ac:parameter ac:name=\"language\">yaml</ac:parameter><ac:plain-text-body><![CDATA[stages: [build, test, deploy-stg, deploy-prd]\ndeploy-prd:\n  stage: deploy-prd\n  when: manual\n  environment: production\n  rules:\n    - if: '$CI_COMMIT_TAG =~ /^v\\d+\\.\\d+\\.\\d+$/']]></ac:plain-text-body></ac:structured-macro><p>production 스테이지는 <code>when: manual</code> 이고 실행 권한은 릴리즈 매니저 그룹에만 있습니다. 파트장 승인이 아니라 릴리즈 매니저가 직접 버튼을 누르는 방식으로 바뀌었어요.</p><ac:structured-macro ac:name=\"warning\"><ac:rich-text-body><p>금요일 16시 이후, 공휴일 전날에는 운영 배포를 하지 않습니다. 긴급 건은 핫픽스 절차를 따르세요.</p></ac:rich-text-body></ac:structured-macro><p>배포 후 문제가 생기면 이전 태그의 파이프라인에서 deploy-prd를 다시 실행하면 롤백됩니다. 관련 Jira: OPS-2088.</p>",
+   "attachments": [
+    {
+     "id": "94001",
+     "title": "GitLab_CI_템플릿_설명.docx",
+     "mediaType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+     "text": "공통 CI 템플릿 사용법\n\n각 저장소의 .gitlab-ci.yml 에서 include: project: devops/ci-templates, file: /java-service.yml 로 템플릿을 불러온다. 템플릿 버전은 v2.4 이며, 캐시 키는 브랜치명 기준이다. Docker 이미지는 registry.hanbit.local/svc 아래에 푸시된다."
+    }
+   ]
+  },
+  {
+   "id": "4005",
+   "title": "코드 리뷰 규칙",
+   "created": "2023-05-08",
+   "lastModified": "2026-06-17",
+   "author": "김서연",
+   "labels": [
+    "코드리뷰",
+    "MR",
+    "규칙"
+   ],
+   "ancestors": [
+    "개발 가이드"
+   ],
+   "body": "<h2>기본 원칙</h2><p>Merge Request는 작성자 외에 최소 2명의 승인을 받아야 머지할 수 있습니다. 그중 1명은 해당 도메인의 코드 오너여야 해요.</p><ul><li>리뷰 요청 후 영업일 기준 24시간 안에 첫 코멘트를 남긴다</li><li>변경 라인은 가급적 500줄 이하로 쪼갠다</li><li>'LGTM'만 달고 승인하는 건 지양, 확인한 포인트를 한 줄이라도 적는다</li><li>nit 코멘트는 [nit] 접두어를 붙여서 머지를 막지 않는다</li></ul><h2>자주 지적되는 항목</h2><p>예외 삼키기(catch 후 로그 없음), 트랜잭션 경계, N+1 쿼리, 하드코딩된 시크릿은 반드시 지적합니다. 테스트가 없는 버그 수정 MR은 사유를 적어야 합니다.</p>",
+   "attachments": []
+  },
+  {
+   "id": "4006",
+   "title": "장애 등급 및 대응 기준",
+   "created": "2023-06-20",
+   "lastModified": "2026-04-02",
+   "author": "한유진",
+   "labels": [
+    "장애",
+    "등급",
+    "온콜"
+   ],
+   "ancestors": [
+    "개발 가이드",
+    "장애 대응"
+   ],
+   "body": "<h2>장애 등급 정의</h2><p>장애는 영향 범위와 매출 영향에 따라 4단계로 나눕니다. 등급은 최초 발견자가 임시로 정하고 온콜 리드가 확정합니다.</p><table><tbody><tr><th>등급</th><th>기준</th><th>최초 대응 시간</th><th>공지 채널</th></tr><tr><td>SEV1</td><td>전체 서비스 중단 또는 결제 불가</td><td>15분</td><td>#incident + 전사 메일</td></tr><tr><td>SEV2</td><td>핵심 기능 일부 장애</td><td>30분</td><td>#incident</td></tr><tr><td>SEV3</td><td>비핵심 기능 오류, 우회 가능</td><td>2시간</td><td>#dev-alert</td></tr><tr><td>SEV4</td><td>사소한 버그, 사용자 영향 없음</td><td>다음 영업일</td><td>Jira 티켓</td></tr></tbody></table><p>SEV1, SEV2는 종료 후 5영업일 내에 포스트모템을 작성해야 합니다. 상세한 보고 체계는 첨부 정의서를 참고하세요.</p>",
+   "attachments": [
+    {
+     "id": "94002",
+     "title": "장애등급_정의서.pdf",
+     "mediaType": "application/pdf",
+     "text": "장애등급 정의서 v2.1\n\n1. 목적: 장애 발생 시 대응 속도와 보고 체계를 통일한다.\n2. SEV1 발생 시 온콜 리드는 인지 후 45분 이내에 CTO에게 1차 보고를 해야 한다.\n3. SEV2는 개발본부장에게 당일 보고한다.\n4. 외부 고객 공지는 CS팀 승인 후 발송한다."
+    }
+   ]
+  },
+  {
+   "id": "4007",
+   "title": "온콜 운영 가이드",
+   "created": "2023-07-03",
+   "lastModified": "2026-11-28",
+   "author": "강태양",
+   "labels": [
+    "온콜",
+    "장애",
+    "로테이션"
+   ],
+   "ancestors": [
+    "개발 가이드",
+    "장애 대응"
+   ],
+   "body": "<h2>온콜 규칙</h2><p>온콜은 매주 월요일 10시에 교대합니다. 1차 담당이 15분 안에 알림에 응답하지 않으면 2차 담당에게 자동 에스컬레이션 됩니다. 알림은 OpsGenie 앱으로 오며 업무 시간 외 대응은 보상휴가로 처리합니다.</p><h2>2026년 4분기 로테이션</h2><table><tbody><tr><th>기간</th><th>1차</th><th>2차</th></tr><tr><td>10/26 ~ 11/01</td><td>정민아</td><td>오세훈</td></tr><tr><td>11/02 ~ 11/08</td><td>오세훈</td><td>김서연</td></tr><tr><td>11/09 ~ 11/15</td><td>김서연</td><td>박지훈</td></tr><tr><td>11/16 ~ 11/22</td><td>박지훈</td><td>한유진</td></tr><tr><td>11/23 ~ 11/29</td><td>한유진</td><td>정민아</td></tr><tr><td>11/30 ~ 12/06</td><td>강태양</td><td>윤지아</td></tr><tr><td>12/07 ~ 12/13</td><td>윤지아</td><td>이도윤</td></tr></tbody></table><ac:structured-macro ac:name=\"info\"><ac:rich-text-body><p>교대가 어려우면 최소 2일 전에 #dev-oncall 채널에 맞교대를 올려주세요.</p></ac:rich-text-body></ac:structured-macro>",
+   "attachments": []
+  },
+  {
+   "id": "4008",
+   "title": "포스트모템: 2025-09 쿠폰 발급 지연",
+   "created": "2025-09-22",
+   "lastModified": "2025-10-06",
+   "author": "김서연",
+   "labels": [
+    "포스트모템",
+    "장애",
+    "쿠폰"
+   ],
+   "ancestors": [
+    "개발 가이드",
+    "장애 대응",
+    "포스트모템"
+   ],
+   "body": "<h2>요약</h2><p>2025-09-18(목) 14:05부터 15:40까지 약 95분간 쿠폰 발급 API 응답이 평균 12초까지 느려졌고 일부 요청은 타임아웃 되었습니다. 등급은 SEV2, 관련 티켓 OPS-1873.</p><h2>타임라인</h2><ol><li>14:05 Grafana 알람 (p95 latency 초과)</li><li>14:20 온콜이 쿠폰 서비스 인스턴스 재시작, 일시 회복 후 재발</li><li>15:10 DB 커넥션 관련 설정 문제로 판단</li><li>15:40 설정 변경 배포 후 정상화</li></ol><h2>재발 방지</h2><p>커넥션 풀 사용률 알람 추가, 이벤트성 트래픽 사전 부하 테스트 의무화. 원인 분석 상세는 첨부 문서에 있습니다.</p>",
+   "attachments": [
+    {
+     "id": "94003",
+     "title": "포스트모템_쿠폰발급_상세.docx",
+     "mediaType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+     "text": "쿠폰 발급 지연 장애 상세 분석\n\n근본 원인: 이벤트 오픈 직후 동시 요청이 몰렸고, 쿠폰 서비스의 HikariCP maxPoolSize 10 설정 때문에 커넥션 대기열이 쌓였다. 조치로 maxPoolSize를 40으로 상향하고 connectionTimeout을 3초로 줄였다.\n영향: 발급 실패 약 2,300건, 이후 수기 재발급 처리."
+    }
+   ]
+  },
+  {
+   "id": "4009",
+   "title": "포스트모템: 2026-03 결제 콜백 중복 처리",
+   "created": "2026-03-12",
+   "lastModified": "2026-03-25",
+   "author": "정민아",
+   "labels": [
+    "포스트모템",
+    "결제",
+    "장애"
+   ],
+   "ancestors": [
+    "개발 가이드",
+    "장애 대응",
+    "포스트모템"
+   ],
+   "body": "<h2>무슨 일이 있었나</h2><p>2026-03-09 새벽, PG사 콜백 재전송 정책이 바뀌면서 동일 결제건의 콜백이 최대 4번 들어왔고 우리 서버가 이를 멱등하게 처리하지 못해 포인트가 중복 적립되었습니다. SEV2. 영향 고객은 412명, OPS-2012.</p><h2>원인</h2><p>콜백 핸들러가 주문 상태만 보고 분기했고 PG 거래 ID에 대한 유니크 제약이 없었습니다. 스테이징은 콜백을 1회만 쏘기 때문에 테스트에서 걸러지지 않았습니다.</p><h2>Action Items</h2><ul><li>pg_tx_id에 unique index 추가 (완료)</li><li>중복 적립 건 회수 배치 (완료)</li><li>PG 샌드박스에 재전송 시나리오 추가 (진행중)</li></ul><p>잘한 점: 온콜이 20분 만에 이상 징후를 발견하고 적립 기능을 feature flag로 껐습니다.</p>",
+   "attachments": [
+    {
+     "id": "94004",
+     "title": "결제콜백_영향도_분석.docx",
+     "mediaType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+     "text": "영향도 분석\n중복 적립 포인트 총 1,284,000P, 영향 고객 412명. 회수 배치는 2026-03-11 22:00에 실행. 회수 불가(이미 사용) 포인트는 회사 부담으로 처리."
+    }
+   ]
+  },
+  {
+   "id": "4010",
+   "title": "스테이징 환경 정보",
+   "created": "2023-04-11",
+   "lastModified": "2026-08-19",
+   "author": "이도윤",
+   "labels": [
+    "환경",
+    "스테이징",
+    "staging"
+   ],
+   "ancestors": [
+    "개발 가이드",
+    "환경 정보"
+   ],
+   "body": "<h2>스테이징(staging) 환경</h2><p>운영과 동일한 구성의 사전 검증용 환경입니다. main 머지 시 자동 배포됩니다. QA 환경과는 다른 클러스터이니 헷갈리지 마세요.</p><table><tbody><tr><th>구분</th><th>호스트</th><th>포트</th><th>비고</th></tr><tr><td>API</td><td>stg-api.hanbit.local</td><td>8443</td><td>자동 배포</td></tr><tr><td>Web</td><td>stg-web.hanbit.local</td><td>443</td><td></td></tr><tr><td>MySQL</td><td>stg-mysql-01.hanbit.local</td><td>3306</td><td>운영 데이터 마스킹본</td></tr><tr><td>Redis</td><td>stg-redis.hanbit.local</td><td>6379</td><td>단일 노드</td></tr></tbody></table><ac:structured-macro ac:name=\"info\"><ac:rich-text-body><p>DB 마스킹 데이터는 매월 첫째 일요일에 갱신됩니다.</p></ac:rich-text-body></ac:structured-macro>",
+   "attachments": []
+  },
+  {
+   "id": "4011",
+   "title": "QA 환경 정보",
+   "created": "2023-04-11",
+   "lastModified": "2026-07-07",
+   "author": "윤지아",
+   "labels": [
+    "환경",
+    "QA"
+   ],
+   "ancestors": [
+    "개발 가이드",
+    "환경 정보"
+   ],
+   "body": "<h2>QA 환경</h2><p>QA팀이 릴리즈 후보를 검증하는 환경입니다. 스테이징과 달리 데이터가 매주 일요일 새벽 3시에 초기화되니 테스트 데이터를 오래 보관하지 마세요.</p><table><tbody><tr><th>구분</th><th>호스트</th><th>포트</th></tr><tr><td>API</td><td>qa-api.hanbit.local</td><td>8443</td></tr><tr><td>Web</td><td>qa-web.hanbit.local</td><td>443</td></tr><tr><td>MySQL</td><td>qa-mysql-01.hanbit.local</td><td>3306</td></tr><tr><td>Redis</td><td>qa-redis.hanbit.local</td><td>6379</td></tr></tbody></table><p>배포는 release 태그 생성 시 자동이며, 수동 배포가 필요하면 QA 리드(윤지아)에게 요청합니다.</p>",
+   "attachments": []
+  },
+  {
+   "id": "4012",
+   "title": "운영 환경 정보",
+   "created": "2023-04-11",
+   "lastModified": "2026-10-30",
+   "author": "최현우",
+   "labels": [
+    "환경",
+    "운영",
+    "production"
+   ],
+   "ancestors": [
+    "개발 가이드",
+    "환경 정보"
+   ],
+   "body": "<h2>운영(production) 환경</h2><p>운영 서버에는 직접 SSH 접속이 막혀 있고 bastion을 거쳐야 합니다. 서버 전체 목록은 첨부 인벤토리를 참고하세요.</p><table><tbody><tr><th>구분</th><th>호스트</th><th>포트</th><th>인스턴스 수</th></tr><tr><td>API LB</td><td>prd-api-lb.hanbit.local</td><td>443</td><td>2</td></tr><tr><td>API</td><td>prd-api-01~06.hanbit.local</td><td>8443</td><td>6</td></tr><tr><td>MySQL Master</td><td>prd-mysql-01.hanbit.local</td><td>3306</td><td>1</td></tr><tr><td>MySQL Replica</td><td>prd-mysql-02~03.hanbit.local</td><td>3306</td><td>2</td></tr><tr><td>Redis Cluster</td><td>prd-redis-01~06.hanbit.local</td><td>6379</td><td>6</td></tr></tbody></table><ac:structured-macro ac:name=\"warning\"><ac:rich-text-body><p>운영 DB 마스터에는 애플리케이션 계정 외 직접 접속을 금지합니다. 조회는 replica 사용.</p></ac:rich-text-body></ac:structured-macro>",
+   "attachments": [
+    {
+     "id": "94005",
+     "title": "운영_서버_인벤토리.xlsx",
+     "mediaType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+     "text": "호스트 | 용도 | OS | 스펙\nprd-api-01 | API | Rocky 9.3 | 8vCPU 16GB\nprd-api-02 | API | Rocky 9.3 | 8vCPU 16GB\nprd-mysql-01 | MySQL Master | Rocky 9.3 | 16vCPU 64GB\nbastion-01.hanbit.co.kr | Bastion | Ubuntu 22.04 | 2vCPU 4GB\nprd-batch-01 | 배치 | Rocky 9.3 | 4vCPU 8GB"
+    }
+   ]
+  },
+  {
+   "id": "4013",
+   "title": "DEV 환경 정보 (2023, 폐기됨)",
+   "created": "2023-04-11",
+   "lastModified": "2024-08-30",
+   "author": "이도윤",
+   "labels": [
+    "환경",
+    "dev",
+    "구버전"
+   ],
+   "ancestors": [
+    "개발 가이드",
+    "환경 정보"
+   ],
+   "body": "<h2>공용 dev 환경 (폐기)</h2><ac:structured-macro ac:name=\"warning\"><ac:rich-text-body><p>2024-08-30에 공용 dev 서버를 폐기했습니다. 지금은 개인별 docker-compose 또는 MR 단위 review app을 사용하세요.</p></ac:rich-text-body></ac:structured-macro><table><tbody><tr><th>구분</th><th>호스트</th><th>포트</th></tr><tr><td>API</td><td>dev-api.hanbit.local</td><td>8080</td></tr><tr><td>MySQL</td><td>dev-mysql.hanbit.local</td><td>3306</td></tr><tr><td>Redis</td><td>dev-redis.hanbit.local</td><td>6379</td></tr></tbody></table><p>위 호스트는 DNS에서 삭제되었기 때문에 접속되지 않습니다.</p>",
+   "attachments": []
+  },
+  {
+   "id": "4014",
+   "title": "DB 접근 권한 신청 절차",
+   "created": "2023-08-01",
+   "lastModified": "2026-05-14",
+   "author": "한유진",
+   "labels": [
+    "DB",
+    "권한",
+    "보안"
+   ],
+   "ancestors": [
+    "개발 가이드",
+    "DB"
+   ],
+   "body": "<h2>신청 방법</h2><p>운영 DB 계정은 Jira OPS 프로젝트에 '[DB권한]' 유형으로 티켓을 올려서 신청합니다. 처리 기간은 영업일 기준 3일이고, 계정은 기본 90일 뒤에 자동 만료됩니다.</p><ol><li>Jira에 신청 사유, 필요한 스키마, 기간을 작성</li><li>승인권자 승인 (권한별 승인권자는 첨부 매트릭스 참조)</li><li>DBA가 계정 생성 후 Vault 공유 경로로 전달</li><li>만료 7일 전 연장 여부 알림</li></ol><ac:structured-macro ac:name=\"info\"><ac:rich-text-body><p>쓰기 권한은 원칙적으로 부여하지 않으며 장애 대응 시에만 임시로 발급합니다.</p></ac:rich-text-body></ac:structured-macro>",
+   "attachments": [
+    {
+     "id": "94006",
+     "title": "DB_권한_매트릭스.xlsx",
+     "mediaType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+     "text": "환경 | 권한 | 승인권자\n스테이징 | 읽기/쓰기 | 파트장\n운영 DB 읽기 전용 | SELECT | 데이터플랫폼팀장 박성민\n운영 DB 쓰기 | DML | CTO + DBA 공동 승인\n운영 DB DDL | 스키마 변경 | 마이그레이션 파이프라인 전용"
+    }
+   ]
+  },
+  {
+   "id": "4015",
+   "title": "DB 마이그레이션 가이드 (Flyway)",
+   "created": "2024-02-19",
+   "lastModified": "2026-09-08",
+   "author": "정민아",
+   "labels": [
+    "DB",
+    "flyway",
+    "마이그레이션"
+   ],
+   "ancestors": [
+    "개발 가이드",
+    "DB"
+   ],
+   "body": "<h2>원칙</h2><p>스키마 변경은 반드시 Flyway 스크립트로 하고 운영 DB에 DDL을 수동으로 날리지 않습니다. 스크립트 파일명은 <code>V{날짜}__{설명}.sql</code> 형식입니다.</p><ac:structured-macro ac:name=\"code\"><ac:parameter ac:name=\"language\">sql</ac:parameter><ac:plain-text-body><![CDATA[-- V20261105__add_coupon_index.sql\nCREATE INDEX idx_coupon_user_issued ON coupon (user_id, issued_at);]]></ac:plain-text-body></ac:structured-macro><h2>주의사항</h2><ul><li>1천만 행 이상 테이블은 pt-online-schema-change 사용 (OPS-2144 참고)</li><li>컬럼 삭제는 2단계 배포: 코드에서 먼저 제거 후 다음 릴리즈에 DROP</li><li>롤백 스크립트(U 파일)도 함께 작성</li></ul><p>이미 적용된 스크립트는 절대 수정하지 마세요. checksum 불일치로 파이프라인이 실패합니다.</p>",
+   "attachments": []
+  },
+  {
+   "id": "4016",
+   "title": "API 가이드: 인증과 에러 코드",
+   "created": "2024-01-15",
+   "lastModified": "2026-06-03",
+   "author": "오세훈",
+   "labels": [
+    "API",
+    "인증",
+    "JWT"
+   ],
+   "ancestors": [
+    "개발 가이드",
+    "API 가이드"
+   ],
+   "body": "<h2>인증 방식</h2><p>모든 내부 API는 <code>Authorization: Bearer &lt;JWT&gt;</code> 헤더를 사용합니다. access token은 짧게, refresh token은 길게 가져갑니다.</p><table><tbody><tr><th>에러 코드</th><th>HTTP</th><th>의미</th></tr><tr><td>AUTH_EXPIRED</td><td>401</td><td>access token 만료 - refresh 후 재시도</td></tr><tr><td>AUTH_INVALID</td><td>401</td><td>서명 불일치</td></tr><tr><td>FORBIDDEN_SCOPE</td><td>403</td><td>필요한 scope 없음</td></tr><tr><td>RATE_LIMITED</td><td>429</td><td>분당 120회 초과</td></tr></tbody></table><p>토큰 발급 서버는 auth.hanbit.local 이며, 서비스 간 호출에는 mTLS를 같이 적용합니다.</p>",
+   "attachments": []
+  },
+  {
+   "id": "4017",
+   "title": "API 가이드: 페이지네이션과 응답 포맷",
+   "created": "2024-01-15",
+   "lastModified": "2025-08-22",
+   "author": "오세훈",
+   "labels": [
+    "API",
+    "응답포맷"
+   ],
+   "ancestors": [
+    "개발 가이드",
+    "API 가이드"
+   ],
+   "body": "<h2>목록 조회</h2><p>목록 API는 offset 방식이 아니라 cursor 기반을 기본으로 합니다. 응답은 항상 아래 envelope 형태를 따릅니다.</p><ac:structured-macro ac:name=\"code\"><ac:parameter ac:name=\"language\">json</ac:parameter><ac:plain-text-body><![CDATA[{\n  \"data\": [ ... ],\n  \"page\": { \"nextCursor\": \"eyJpZCI6MTIzfQ==\", \"size\": 20 },\n  \"error\": null\n}]]></ac:plain-text-body></ac:structured-macro><p>size 기본값은 20, 최대 100입니다. 에러 시 data는 null이고 error 객체에 code, message, traceId가 들어갑니다. traceId로 Kibana에서 로그를 바로 찾을 수 있어요.</p>",
+   "attachments": []
+  },
+  {
+   "id": "4018",
+   "title": "로그·모니터링 도구 접속 정보",
+   "created": "2023-09-04",
+   "lastModified": "2026-10-12",
+   "author": "강태양",
+   "labels": [
+    "모니터링",
+    "grafana",
+    "kibana"
+   ],
+   "ancestors": [
+    "개발 가이드",
+    "모니터링"
+   ],
+   "body": "<h2>도구별 주소</h2><p>사내 VPN에 접속한 상태에서만 열립니다. 로그인은 사내 SSO(Keycloak)로 합니다.</p><table><tbody><tr><th>도구</th><th>주소</th><th>용도</th></tr><tr><td>Grafana</td><td>grafana.hanbit.local:3000</td><td>메트릭 대시보드</td></tr><tr><td>Kibana</td><td>kibana.hanbit.local:5601</td><td>애플리케이션 로그 검색</td></tr><tr><td>Prometheus</td><td>prometheus.hanbit.local:9090</td><td>메트릭 수집</td></tr><tr><td>Alertmanager</td><td>alertmanager.hanbit.local:9093</td><td>알림 라우팅</td></tr></tbody></table><p>권한 문제가 있으면 DevOps 파트에 문의하세요.</p>",
+   "attachments": []
+  },
+  {
+   "id": "4019",
+   "title": "Grafana 대시보드 목록",
+   "created": "2023-09-18",
+   "lastModified": "2026-02-27",
+   "author": "강태양",
+   "labels": [
+    "grafana",
+    "대시보드"
+   ],
+   "ancestors": [
+    "개발 가이드",
+    "모니터링"
+   ],
+   "body": "<h2>주요 대시보드</h2><p>서비스별 대시보드는 폴더 <b>Service/</b> 아래에 있습니다. 새 대시보드를 만들면 오너를 꼭 지정해 주세요.</p><table><tbody><tr><th>대시보드</th><th>오너</th><th>주요 패널</th></tr><tr><td>API Overview</td><td>오세훈</td><td>RPS, p95, 5xx 비율</td></tr><tr><td>Order Pipeline</td><td>김서연</td><td>주문 생성~결제 단계별 전환</td></tr><tr><td>MySQL Health</td><td>한유진</td><td>커넥션 수, slow query, replica lag</td></tr><tr><td>JVM Metrics</td><td>박지훈</td><td>heap, GC pause</td></tr></tbody></table><p>임계치 알람은 대시보드가 아니라 Alertmanager 룰로 관리합니다.</p>",
+   "attachments": []
+  },
+  {
+   "id": "4020",
+   "title": "Kibana 로그 검색 팁",
+   "created": "2024-03-05",
+   "lastModified": "2026-01-30",
+   "author": "윤지아",
+   "labels": [
+    "kibana",
+    "로그",
+    "KQL"
+   ],
+   "ancestors": [
+    "개발 가이드",
+    "모니터링"
+   ],
+   "body": "<h2>인덱스 패턴</h2><p>애플리케이션 로그는 <code>app-logs-*</code> 인덱스 패턴을 선택하면 됩니다. 시간 범위를 먼저 좁히는 게 제일 중요해요. 전체 기간으로 검색하면 클러스터가 느려져서 다른 사람이 곤란합니다.</p><ac:structured-macro ac:name=\"code\"><ac:parameter ac:name=\"language\">text</ac:parameter><ac:plain-text-body><![CDATA[service: \"order-api\" and level: ERROR and not message: \"HealthCheck*\"\ntraceId: \"9f3a1c7e2b\"]]></ac:plain-text-body></ac:structured-macro><p>사용자 문의가 들어오면 응답에 있는 traceId를 그대로 붙여 검색하세요. 한 요청이 거친 서비스 로그가 모두 나옵니다.</p>",
+   "attachments": []
+  },
+  {
+   "id": "4021",
+   "title": "신규 개발자 온보딩 체크리스트",
+   "created": "2023-03-20",
+   "lastModified": "2026-09-15",
+   "author": "최현우",
+   "labels": [
+    "온보딩",
+    "신입",
+    "체크리스트"
+   ],
+   "ancestors": [
+    "개발 가이드",
+    "온보딩"
+   ],
+   "body": "<h2>입사 첫날</h2><p>IT지원팀에서 노트북을 받으면 아래 순서로 세팅합니다. 막히면 멘토에게 바로 물어보세요. 혼자 오래 붙잡고 있지 않아도 됩니다.</p><ol><li>사내 SSO 계정 활성화, OTP 등록</li><li>비밀번호 관리는 팀 공용 1Password 볼트를 사용 (개인 메모장 금지)</li><li>VPN 설치 후 접속 테스트</li><li>GitLab 그룹 가입 요청 (멘토가 승인)</li><li>Jira, Confluence 접근 확인</li><li>로컬 개발환경: JDK 21, Docker Desktop, IntelliJ</li></ol><p>첫 주 일정은 '온보딩 첫 주 일정' 문서에 정리되어 있습니다. 첫 MR은 오타 수정 같은 작은 것으로 시작해도 좋아요.</p>",
+   "attachments": []
+  },
+  {
+   "id": "4022",
+   "title": "온보딩 첫 주 일정",
+   "created": "2024-04-01",
+   "lastModified": "2026-03-10",
+   "author": "최현우",
+   "labels": [
+    "온보딩",
+    "일정"
+   ],
+   "ancestors": [
+    "개발 가이드",
+    "온보딩"
+   ],
+   "body": "<h2>1주차 스케줄</h2><table><tbody><tr><th>요일</th><th>시간</th><th>내용</th><th>담당</th></tr><tr><td>월</td><td>10:00</td><td>팀 소개, 서비스 아키텍처 개요</td><td>최현우</td></tr><tr><td>화</td><td>14:00</td><td>개발환경 세팅 핸즈온</td><td>멘토</td></tr><tr><td>수</td><td>11:00</td><td>배포 파이프라인 교육</td><td>이도윤</td></tr><tr><td>목</td><td>15:00</td><td>장애 대응·온콜 소개</td><td>강태양</td></tr><tr><td>금</td><td>16:00</td><td>첫 주 회고, 멘토 1:1</td><td>멘토</td></tr></tbody></table><p>교육 자료는 첨부 pptx에 있습니다. 필요한 계정은 입사 전에 미리 신청해 두는 걸 권장해요.</p>",
+   "attachments": [
+    {
+     "id": "94007",
+     "title": "신규입사자_온보딩_교육자료.pptx",
+     "mediaType": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+     "text": "슬라이드 1: 환영합니다, 한빛소프트 개발본부\n슬라이드 2: 조직도 - 개발본부 아래 플랫폼팀, 서비스팀, DevOps 파트\n슬라이드 3: 첫 달 목표 - 담당 서비스 코드베이스 이해, 첫 기능 MR 머지\n슬라이드 4: 멘토 제도 - 3개월간 주 1회 1:1"
+    }
+   ]
+  },
+  {
+   "id": "4023",
+   "title": "기술 부채 목록 (2026 하반기)",
+   "created": "2026-07-01",
+   "lastModified": "2026-11-18",
+   "author": "박지훈",
+   "labels": [
+    "기술부채",
+    "백로그"
+   ],
+   "ancestors": [
+    "개발 가이드",
+    "기술 부채"
+   ],
+   "body": "<h2>우선순위 요약</h2><p>분기 스프린트마다 용량의 15%를 기술 부채에 할당합니다. 아래는 2026 하반기 기준 상위 항목입니다.</p><table><tbody><tr><th>ID</th><th>항목</th><th>우선순위</th><th>담당</th></tr><tr><td>TD-31</td><td>Java 11 서비스 3종 Java 21 업그레이드</td><td>높음</td><td>박지훈</td></tr><tr><td>TD-34</td><td>주문 서비스 God class 분리</td><td>높음</td><td>김서연</td></tr><tr><td>TD-37</td><td>레거시 SOAP 연동 제거</td><td>중간</td><td>오세훈</td></tr><tr><td>TD-40</td><td>Jenkins 잔존 job 정리</td><td>낮음</td><td>이도윤</td></tr><tr><td>TD-42</td><td>테스트 커버리지 40% 미만 모듈 보강</td><td>중간</td><td>정민아</td></tr></tbody></table>",
+   "attachments": [
+    {
+     "id": "94008",
+     "title": "기술부채_백로그.xlsx",
+     "mediaType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+     "text": "ID | 예상 공수(MD) | 비고\nTD-31 | 18 | Spring Boot 3.3 동반 업그레이드\nTD-34 | 25 | 도메인 분리 설계 필요\nTD-37 | 12 | 외부 파트너 일정 확인\nTD-40 | 3 | 2026-12 내 완료 목표"
+    }
+   ]
+  },
+  {
+   "id": "4024",
+   "title": "회의록: 기술 부채 정리 회의 (2026-10-15)",
+   "created": "2026-10-15",
+   "lastModified": "2026-10-16",
+   "author": "박지훈",
+   "labels": [
+    "회의록",
+    "기술부채"
+   ],
+   "ancestors": [
+    "개발 가이드",
+    "회의록"
+   ],
+   "body": "<h2>참석</h2><p>박지훈, 김서연, 오세훈, 이도윤, 정민아</p><h2>논의 내용</h2><ul><li>TD-31: Java 21 업그레이드는 11월 스프린트부터 서비스 1개씩 진행, 쿠폰 서비스를 파일럿으로</li><li>TD-34: 설계 리뷰를 먼저 하고 구현은 1월로 미룸</li><li>Jenkins는 연말 서버 종료 전까지 남은 job 정리</li></ul><h2>Action Items</h2><p>박지훈 - 업그레이드 체크리스트 작성 (10/22까지), 이도윤 - Jenkins job 인벤토리 공유.</p>",
+   "attachments": []
+  },
+  {
+   "id": "4025",
+   "title": "ADR-001: 메시지 큐로 RabbitMQ 선택",
+   "created": "2023-05-30",
+   "lastModified": "2024-01-12",
+   "author": "오세훈",
+   "labels": [
+    "ADR",
+    "메시지큐",
+    "rabbitmq"
+   ],
+   "ancestors": [
+    "개발 가이드",
+    "아키텍처 결정 기록"
+   ],
+   "body": "<h2>상태</h2><p>Accepted (2023-05-30)</p><h2>맥락</h2><p>주문, 알림, 정산 서비스 간 비동기 통신이 필요해졌고 Kafka와 RabbitMQ를 비교했습니다. 초기 예상 처리량은 초당 수백 건 수준입니다.</p><h2>결정</h2><p>RabbitMQ를 사용합니다. 대용량 스트리밍이 필요한 단계가 아니고, Kafka 클러스터를 직접 운영하는 데 드는 운영 인력 부담이 현재 DevOps 규모에 비해 크다고 판단했습니다. 매니지드 서비스는 비용 문제로 제외했습니다.</p><h2>결과</h2><p>Quorum queue를 기본으로 하고 재처리용 DLQ를 둡니다. 처리량이 초당 1만 건을 넘으면 재검토합니다.</p>",
+   "attachments": []
+  },
+  {
+   "id": "4026",
+   "title": "ADR-002: 서비스별 멀티레포 유지",
+   "created": "2023-11-14",
+   "lastModified": "2023-11-28",
+   "author": "박지훈",
+   "labels": [
+    "ADR",
+    "모노레포"
+   ],
+   "ancestors": [
+    "개발 가이드",
+    "아키텍처 결정 기록"
+   ],
+   "body": "<h2>상태</h2><p>Accepted</p><h2>배경</h2><p>저장소가 22개로 늘면서 공통 라이브러리 버전 관리가 힘들어 모노레포 이야기가 나왔습니다.</p><h2>결정</h2><p>당장은 멀티레포를 유지하고 공통 라이브러리는 Nexus에 버전 배포합니다. CI 빌드 시간 증가, 권한 분리 어려움, 마이그레이션 비용이 이유였어요. 1년 뒤 다시 평가합니다.</p>",
+   "attachments": []
+  },
+  {
+   "id": "4027",
+   "title": "ADR-003: Redis Cluster 전환",
+   "created": "2025-02-10",
+   "lastModified": "2025-03-04",
+   "author": "한유진",
+   "labels": [
+    "ADR",
+    "redis"
+   ],
+   "ancestors": [
+    "개발 가이드",
+    "아키텍처 결정 기록"
+   ],
+   "body": "<h2>상태</h2><p>Accepted (2025-03-04)</p><h2>맥락</h2><p>단일 Redis(Sentinel 구성)의 메모리가 한계에 도달했고, 이벤트 기간에 failover가 3번 발생했습니다.</p><h2>결정</h2><p>Redis Cluster(6노드, master 3 / replica 3)로 전환합니다. 멀티키 명령은 hash tag로 같은 슬롯에 모아야 하며 Lua 스크립트도 영향받습니다. 전환은 2025-04 중 서비스별로 점진 진행.</p><h2>대안</h2><p>애플리케이션 레벨 샤딩은 코드 복잡도 때문에 기각했습니다.</p>",
+   "attachments": []
+  },
+  {
+   "id": "4028",
+   "title": "릴리즈 노트 v3.8.0",
+   "created": "2025-06-24",
+   "lastModified": "2025-06-24",
+   "author": "김서연",
+   "labels": [
+    "릴리즈노트",
+    "v3.8"
+   ],
+   "ancestors": [
+    "개발 가이드",
+    "릴리즈 노트"
+   ],
+   "body": "<h2>v3.8.0 (2025-06-24)</h2><ul><li>[기능] 쿠폰 중복 사용 방지 옵션 추가 (OPS-1702)</li><li>[개선] 주문 목록 API 응답 속도 개선, p95 480ms에서 210ms</li><li>[수정] 알림톡 템플릿 변수 누락 시 500 반환하던 문제</li><li>[의존성] Spring Boot 2.7.18</li></ul><p>배포는 화요일 정기 배포 때 진행되었고 롤백 이력은 없습니다.</p>",
+   "attachments": []
+  },
+  {
+   "id": "4029",
+   "title": "릴리즈 노트 v4.0.0",
+   "created": "2026-02-10",
+   "lastModified": "2026-02-12",
+   "author": "김서연",
+   "labels": [
+    "릴리즈노트",
+    "v4.0",
+    "메이저"
+   ],
+   "ancestors": [
+    "개발 가이드",
+    "릴리즈 노트"
+   ],
+   "body": "<h2>v4.0.0 (2026-02-10)</h2><p>메이저 업그레이드입니다. 하위 호환이 깨지는 변경이 있으니 아래 표를 확인하세요.</p><table><tbody><tr><th>영역</th><th>변경</th><th>Breaking</th></tr><tr><td>API</td><td>v1 엔드포인트 제거, /v2 만 지원</td><td>Yes</td></tr><tr><td>인증</td><td>JWT 서명 RS256 전환</td><td>Yes</td></tr><tr><td>주문</td><td>부분 취소 지원</td><td>No</td></tr><tr><td>런타임</td><td>Java 17 필수</td><td>Yes</td></tr></tbody></table><p>배포 전 체크리스트는 첨부 PDF를 참고하세요. 관련 티켓 OPS-2055 ~ OPS-2071.</p>",
+   "attachments": [
+    {
+     "id": "94009",
+     "title": "v4.0_릴리즈_체크리스트.pdf",
+     "mediaType": "application/pdf",
+     "text": "v4.0.0 릴리즈 체크리스트\n1. 클라이언트 앱 v2 API 전환 완료 확인\n2. 구 JWT 키 폐기 일정 공지 (2026-03-31)\n3. DB 마이그레이션 V20260201 적용 확인\n4. 롤백 시나리오 리허설 완료"
+    }
+   ]
+  },
+  {
+   "id": "4030",
+   "title": "릴리즈 노트 v4.1.0",
+   "created": "2026-10-20",
+   "lastModified": "2026-10-21",
+   "author": "김서연",
+   "labels": [
+    "릴리즈노트",
+    "v4.1"
+   ],
+   "ancestors": [
+    "개발 가이드",
+    "릴리즈 노트"
+   ],
+   "body": "<h2>v4.1.0 (2026-10-20)</h2><ul><li>[기능] 쿠폰 발급 한도를 사용자 그룹별로 설정 (OPS-2301)</li><li>[개선] 정산 배치 병렬 처리로 실행시간 70분에서 25분</li><li>[수정] 결제 취소 시 포인트 환원이 누락되던 케이스</li><li>[의존성] Spring Boot 3.2, Java 21 (일부 서비스)</li></ul><p>GitLab CI로 배포된 두 번째 minor 릴리즈입니다.</p>",
+   "attachments": []
+  },
+  {
+   "id": "4031",
+   "title": "회의록: 스프린트 회고 (2026-11)",
+   "created": "2026-11-13",
+   "lastModified": "2026-11-13",
+   "author": "정민아",
+   "labels": [
+    "회의록",
+    "회고",
+    "스프린트"
+   ],
+   "ancestors": [
+    "개발 가이드",
+    "회의록"
+   ],
+   "body": "<h2>Keep</h2><ul><li>MR 리뷰 SLA 지켜진 덕에 리드타임 단축</li><li>장애 알림 채널 분리</li></ul><h2>Problem</h2><ul><li>스테이징 데이터가 오래되어 재현이 어려움</li><li>flaky 테스트 때문에 파이프라인 재실행 잦음 (월 40회)</li></ul><h2>Try</h2><ul><li>flaky 테스트 목록을 만들어 격리 (정민아)</li><li>스테이징 마스킹 데이터 갱신 주기 단축 검토 (한유진)</li></ul>",
+   "attachments": []
+  },
+  {
+   "id": "4032",
+   "title": "서비스 아키텍처 개요",
+   "created": "2023-03-15",
+   "lastModified": "2026-08-05",
+   "author": "최현우",
+   "labels": [
+    "아키텍처",
+    "개요"
+   ],
+   "ancestors": [
+    "개발 가이드",
+    "아키텍처"
+   ],
+   "body": "<h2>전체 구조</h2><p>한빛소프트 서비스는 API Gateway 뒤에 도메인별 서비스(주문, 쿠폰, 결제, 정산, 알림)가 붙고 서비스 간에는 REST와 RabbitMQ를 혼용합니다. 데이터 저장소는 MySQL 8과 Redis Cluster, 검색은 Elasticsearch를 씁니다.</p><p>배포 단위는 Kubernetes Deployment이며 네임스페이스는 환경별로 분리했습니다. 자세한 구성도는 첨부 슬라이드를 참조하세요.</p>",
+   "attachments": [
+    {
+     "id": "94010",
+     "title": "아키텍처_개요_2026.pptx",
+     "mediaType": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+     "text": "슬라이드 1: 전체 구성도\n슬라이드 2: 트래픽 흐름 - CDN, WAF, API Gateway(Kong), 서비스\n슬라이드 3: 서비스 목록 - order-api, coupon-api, payment-api, settlement-batch, notify-worker\n슬라이드 4: 서비스 간 비동기 통신은 RabbitMQ 3.12 quorum queue, 주문 이벤트 exchange 이름은 order.events"
+    }
+   ]
+  },
+  {
+   "id": "4033",
+   "title": "GitLab Runner 관리",
+   "created": "2026-01-20",
+   "lastModified": "2026-09-22",
+   "author": "이도윤",
+   "labels": [
+    "gitlab-ci",
+    "runner",
+    "인프라"
+   ],
+   "ancestors": [
+    "개발 가이드",
+    "배포 파이프라인"
+   ],
+   "body": "<h2>Runner 구성</h2><p>Runner는 K8s executor 기반이고 태그별로 용도가 나뉩니다. 빌드가 오래 대기하면 먼저 runner 사용률을 확인하세요.</p><table><tbody><tr><th>Runner</th><th>태그</th><th>동시 job</th><th>비고</th></tr><tr><td>gl-runner-build</td><td>build,docker</td><td>10</td><td>이미지 빌드 전용</td></tr><tr><td>gl-runner-test</td><td>test</td><td>20</td><td>서비스 컨테이너 허용</td></tr><tr><td>gl-runner-deploy</td><td>deploy</td><td>4</td><td>kubectl 권한 보유</td></tr></tbody></table><p>runner 토큰은 90일마다 교체하고 교체 일정은 #devops 채널에 공지합니다.</p>",
+   "attachments": [
+    {
+     "id": "94011",
+     "title": "Runner_장애대응_메모.xlsx",
+     "mediaType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+     "text": "증상 | 확인 | 조치\njob이 pending | runner 동시 job 한도 | gl-runner-test 증설 요청\n이미지 pull 실패 | registry.hanbit.local 인증 만료 | 시크릿 갱신\ndeploy 권한 오류 | ServiceAccount | gl-runner-deploy 롤 확인"
+    }
+   ]
+  },
+  {
+   "id": "4034",
+   "title": "시크릿 관리 (Vault)",
+   "created": "2024-05-13",
+   "lastModified": "2026-04-21",
+   "author": "한유진",
+   "labels": [
+    "보안",
+    "vault",
+    "시크릿"
+   ],
+   "ancestors": [
+    "개발 가이드",
+    "보안"
+   ],
+   "body": "<h2>원칙</h2><p>DB 비밀번호, API 키 같은 시크릿은 소스코드와 CI 변수에 넣지 않고 Vault에서 읽습니다. 애플리케이션은 K8s ServiceAccount로 Vault에 인증합니다.</p><ac:structured-macro ac:name=\"code\"><ac:parameter ac:name=\"language\">bash</ac:parameter><ac:plain-text-body><![CDATA[vault kv get secret/prd/order-api/db\nvault kv put secret/stg/order-api/db password=@pw.txt]]></ac:plain-text-body></ac:structured-macro><ac:structured-macro ac:name=\"warning\"><ac:rich-text-body><p>시크릿이 Git에 올라간 걸 발견하면 즉시 폐기(rotate)하고 보안팀에 알려주세요. 이력에서 지우는 것만으로는 부족합니다.</p></ac:rich-text-body></ac:structured-macro>",
+   "attachments": [
+    {
+     "id": "94012",
+     "title": "Vault_운영_절차.pdf",
+     "mediaType": "application/pdf",
+     "text": "Vault 운영 절차\n1. Vault 서버 vault.hanbit.local:8200, 3노드 Raft 클러스터.\n2. unseal key는 5개로 분할되어 보안팀 4인과 CTO가 각각 보관하며 3개 이상이 있어야 unseal 가능.\n3. 시크릿 기본 TTL은 24시간, DB 동적 계정은 1시간."
+    }
+   ]
+  },
+  {
+   "id": "4035",
+   "title": "공지: Jenkins 서버 종료 계획",
+   "created": "2026-09-01",
+   "lastModified": "2026-11-25",
+   "author": "이도윤",
+   "labels": [
+    "공지",
+    "jenkins",
+    "폐기"
+   ],
+   "ancestors": [
+    "개발 가이드",
+    "공지"
+   ],
+   "body": "<h2>종료 일정</h2><p>GitLab CI 이관이 대부분 끝나서 Jenkins 서버는 2026-12-31에 종료합니다. 남아 있는 job은 12월 둘째 주까지 이관하거나 폐기해 주세요. 정리 대상 목록은 TD-40 티켓에 있습니다.</p><ac:structured-macro ac:name=\"info\"><ac:rich-text-body><p>과거 빌드 아티팩트는 Nexus로 옮겨 1년간 보관할 예정입니다.</p></ac:rich-text-body></ac:structured-macro>",
+   "attachments": []
+  },
+  {
+   "id": "4036",
+   "title": "VPN 접속 가이드 (OpenVPN, 2023 구버전)",
+   "created": "2023-03-22",
+   "lastModified": "2025-02-14",
+   "author": "강태양",
+   "labels": [
+    "VPN",
+    "구버전",
+    "openvpn"
+   ],
+   "ancestors": [
+    "개발 가이드",
+    "온보딩"
+   ],
+   "body": "<h2>OpenVPN 설정 (더 이상 사용 안 함)</h2><ac:structured-macro ac:name=\"warning\"><ac:rich-text-body><p>2025-03부터 WireGuard로 교체되어 OpenVPN 서버는 종료되었습니다.</p></ac:rich-text-body></ac:structured-macro><table><tbody><tr><th>항목</th><th>값</th></tr><tr><td>서버</td><td>vpn.hanbit.co.kr</td></tr><tr><td>포트</td><td>1194/UDP</td></tr><tr><td>클라이언트</td><td>OpenVPN Connect 3.4</td></tr><tr><td>인증</td><td>인증서 + OTP</td></tr></tbody></table><p>설정 파일(.ovpn)은 IT지원팀에서 개별 발급했습니다.</p>",
+   "attachments": []
+  },
+  {
+   "id": "4037",
+   "title": "VPN 접속 가이드 (WireGuard, 2025)",
+   "created": "2025-02-17",
+   "lastModified": "2026-06-24",
+   "author": "강태양",
+   "labels": [
+    "VPN",
+    "wireguard"
+   ],
+   "ancestors": [
+    "개발 가이드",
+    "온보딩"
+   ],
+   "body": "<h2>WireGuard 설정</h2><p>2025-03부터 사내 접속은 WireGuard를 씁니다. 개인 키는 본인 PC에서 생성하고 공개키만 IT지원팀에 제출하세요.</p><ol><li>WireGuard 클라이언트 설치</li><li>키 쌍 생성 후 공개키를 IT지원 티켓에 첨부</li><li>발급받은 wg-hanbit.conf 가져오기</li><li>연결 후 grafana.hanbit.local 접속으로 확인</li></ol><p>접속이 끊기면 먼저 PC 시간 동기화를 확인해 보세요. 의외로 이게 원인인 경우가 많습니다.</p>",
+   "attachments": []
+  },
+  {
+   "id": "4038",
+   "title": "Kubernetes 네임스페이스 정책",
+   "created": "2024-09-02",
+   "lastModified": "2026-05-27",
+   "author": "한유진",
+   "labels": [
+    "kubernetes",
+    "네임스페이스",
+    "인프라"
+   ],
+   "ancestors": [
+    "개발 가이드",
+    "인프라"
+   ],
+   "body": "<h2>네임스페이스 구성</h2><table><tbody><tr><th>네임스페이스</th><th>환경</th><th>ResourceQuota (CPU/Mem)</th><th>접근 그룹</th></tr><tr><td>hanbit-prd</td><td>운영</td><td>120 / 240Gi</td><td>SRE, 릴리즈 매니저</td></tr><tr><td>hanbit-stg</td><td>스테이징</td><td>40 / 80Gi</td><td>개발자 전원</td></tr><tr><td>hanbit-qa</td><td>QA</td><td>30 / 60Gi</td><td>개발자, QA</td></tr><tr><td>hanbit-tools</td><td>도구</td><td>20 / 40Gi</td><td>DevOps</td></tr></tbody></table><p>운영 네임스페이스에 kubectl exec는 SRE 그룹만 가능하며 모든 exec 명령은 감사 로그로 남습니다.</p>",
+   "attachments": []
+  },
+  {
+   "id": "4039",
+   "title": "알림(Alert) 룰 정책",
+   "created": "2024-06-10",
+   "lastModified": "2026-03-30",
+   "author": "강태양",
+   "labels": [
+    "알림",
+    "alertmanager",
+    "모니터링"
+   ],
+   "ancestors": [
+    "개발 가이드",
+    "모니터링"
+   ],
+   "body": "<h2>룰 작성 원칙</h2><p>알림은 '사람이 지금 행동해야 하는 것'만 보냅니다. 정보성 알림은 #dev-alert로, 행동이 필요한 알림만 온콜 호출로 연결합니다. 룰 추가·변경은 MR로 alert-rules 저장소에 올려 리뷰를 받습니다.</p><p>알림이 너무 많아져서 무시되는 상황(alert fatigue)을 막기 위해 분기마다 발화 이력을 점검합니다.</p>",
+   "attachments": [
+    {
+     "id": "94013",
+     "title": "알림룰_목록.xlsx",
+     "mediaType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+     "text": "룰 이름 | 조건 | 심각도 | 연결\nApiHighLatency | p95 > 1s 5분 지속 | critical | 온콜 호출\nApi5xxRate | 5xx 비율 > 2% | critical | 온콜 호출\nMysqlReplicaLag | lag > 30s | warning | #dev-alert\nDiskUsage | 사용률 > 85% | warning | #dev-alert"
+    }
+   ]
+  },
+  {
+   "id": "4040",
+   "title": "장애 대응 런북",
+   "created": "2023-07-17",
+   "lastModified": "2026-10-09",
+   "author": "한유진",
+   "labels": [
+    "장애",
+    "런북",
+    "체크리스트"
+   ],
+   "ancestors": [
+    "개발 가이드",
+    "장애 대응"
+   ],
+   "body": "<h2>장애 발생 시 첫 10분</h2><ol><li>#incident 채널에 '[SEV?] 증상' 한 줄로 선언</li><li>온콜 리드가 incident commander 지정</li><li>최근 배포 여부 확인 - 의심되면 먼저 롤백</li><li>Grafana API Overview, Kibana ERROR 로그 확인</li><li>10분마다 채널에 상황 업데이트</li></ol><p>원인을 찾는 것보다 서비스를 되돌리는 게 우선입니다. 원인 분석은 복구 이후에 포스트모템에서 하세요.</p><ac:structured-macro ac:name=\"warning\"><ac:rich-text-body><p>운영 DB 데이터를 직접 수정해야 하면 반드시 2인 이상 화면 공유로 진행합니다.</p></ac:rich-text-body></ac:structured-macro>",
+   "attachments": [
+    {
+     "id": "94014",
+     "title": "장애대응_연락망.docx",
+     "mediaType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+     "text": "장애 대응 연락망\n온콜 리드: OpsGenie 스케줄 참조\nDBA 긴급: 한유진 내선 4127\nCS팀 공지 담당: 내선 3302\n보안 이슈: security@hanbit.local"
+    }
+   ]
+  },
+  {
+   "id": "4041",
+   "title": "DB 백업 및 복구 정책",
+   "created": "2024-03-25",
+   "lastModified": "2026-07-30",
+   "author": "한유진",
+   "labels": [
+    "DB",
+    "백업",
+    "복구"
+   ],
+   "ancestors": [
+    "개발 가이드",
+    "DB"
+   ],
+   "body": "<h2>백업 주기</h2><table><tbody><tr><th>대상</th><th>방식</th><th>주기</th><th>보관</th></tr><tr><td>MySQL 운영</td><td>xtrabackup 풀백업</td><td>매일 03:00</td><td>35일</td></tr><tr><td>MySQL 운영</td><td>binlog</td><td>상시</td><td>7일</td></tr><tr><td>Redis</td><td>RDB 스냅샷</td><td>6시간</td><td>3일</td></tr><tr><td>Elasticsearch</td><td>스냅샷 (S3)</td><td>매일 04:00</td><td>14일</td></tr></tbody></table><p>복구 훈련은 반기마다 스테이징에서 수행합니다. 가장 최근 훈련 결과는 첨부 보고서에 있습니다.</p>",
+   "attachments": [
+    {
+     "id": "94015",
+     "title": "복구훈련_결과_2026H1.pdf",
+     "mediaType": "application/pdf",
+     "text": "2026 상반기 DB 복구 훈련 결과\n일시: 2026-06-14\n대상: prd-mysql 풀백업을 스테이징에 복원\n소요 시간: 2시간 10분 (목표 3시간 이내 달성)\n이슈: binlog 포인트 계산 스크립트 오류 1건, 수정 완료"
+    }
+   ]
+  },
+  {
+   "id": "4042",
+   "title": "Feature flag 사용 가이드",
+   "created": "2025-12-29",
+   "lastModified": "2026-05-06",
+   "author": "오세훈",
+   "labels": [
+    "feature-flag",
+    "trunk"
+   ],
+   "ancestors": [
+    "개발 가이드"
+   ],
+   "body": "<h2>왜 쓰나</h2><p>trunk-based 전환 이후 미완성 기능을 main에 안전하게 넣기 위한 장치입니다. 사내 flag 서버(Unleash)를 사용합니다.</p><ac:structured-macro ac:name=\"code\"><ac:parameter ac:name=\"language\">java</ac:parameter><ac:plain-text-body><![CDATA[if (flags.isEnabled(\"coupon-group-limit\", ctx)) {\n    return groupLimitPolicy.apply(user);\n}\nreturn legacyPolicy.apply(user);]]></ac:plain-text-body></ac:structured-macro><p>flag는 배포 후 2스프린트 안에 정리하세요. 오래된 flag는 기술 부채가 됩니다. 이름은 kebab-case, 오너 라벨 필수.</p>",
+   "attachments": []
+  },
+  {
+   "id": "4043",
+   "title": "부하 테스트 결과 (2026-09)",
+   "created": "2026-09-25",
+   "lastModified": "2026-10-02",
+   "author": "정민아",
+   "labels": [
+    "부하테스트",
+    "성능",
+    "k6"
+   ],
+   "ancestors": [
+    "개발 가이드",
+    "성능"
+   ],
+   "body": "<h2>목적</h2><p>추석 이후 프로모션 대비 주문 API 부하 테스트를 k6로 실행했습니다. 대상은 스테이징 환경이며 운영 대비 노드 수를 절반으로 놓고 환산했습니다.</p><table><tbody><tr><th>시나리오</th><th>동시 사용자</th><th>p95(ms)</th><th>에러율</th></tr><tr><td>주문 생성</td><td>500</td><td>320</td><td>0.1%</td></tr><tr><td>주문 생성</td><td>1500</td><td>910</td><td>1.8%</td></tr><tr><td>쿠폰 발급</td><td>1000</td><td>450</td><td>0.3%</td></tr></tbody></table><p>1500명 구간에서 에러율이 올라간 원인은 DB 커넥션 대기로 보입니다. 후속 조치 OPS-2250.</p>",
+   "attachments": [
+    {
+     "id": "94016",
+     "title": "k6_결과_상세.xlsx",
+     "mediaType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+     "text": "시간(분) | RPS | p99(ms) | 에러\n1 | 220 | 480 | 0\n5 | 640 | 1300 | 2\n10 | 910 | 2800 | 31\n15 | 410 | 900 | 5"
+    }
+   ]
+  },
+  {
+   "id": "4044",
+   "title": "서드파티 라이브러리 라이선스 점검",
+   "created": "2025-04-07",
+   "lastModified": "2025-04-30",
+   "author": "윤지아",
+   "labels": [
+    "보안",
+    "라이선스",
+    "오픈소스"
+   ],
+   "ancestors": [
+    "개발 가이드",
+    "보안"
+   ],
+   "body": "<h2>점검 규칙</h2><p>빌드 시 license-checker가 의존성 라이선스를 스캔합니다. GPL, AGPL 계열이 발견되면 파이프라인이 실패하며, 예외는 법무팀 승인이 필요합니다. LGPL은 동적 링크 조건에서만 허용합니다.</p><p>2025-04 첫 전수 점검에서 문제 라이브러리 2건을 발견해 대체했고, 이후 분기마다 리포트를 윤지아가 취합합니다. 예외 승인 이력은 Jira OPS-1650 에 모아 둡니다.</p>",
+   "attachments": []
+  },
+  {
+   "id": "4045",
+   "title": "핫픽스 절차",
+   "created": "2023-09-12",
+   "lastModified": "2026-02-18",
+   "author": "박지훈",
+   "labels": [
+    "핫픽스",
+    "배포",
+    "장애"
+   ],
+   "ancestors": [
+    "개발 가이드",
+    "배포 파이프라인"
+   ],
+   "body": "<h2>핫픽스 기준</h2><p>SEV1/SEV2 장애 해소, 보안 취약점, 데이터 손상 방지 건만 핫픽스로 인정합니다. 기능 추가는 안 됩니다.</p><ol><li>main에서 fix/ 브랜치 생성, MR 생성 (리뷰어 1명 이상 가능, 사후 추가 리뷰)</li><li>스테이징 배포 후 재현 시나리오 확인</li><li>릴리즈 매니저에게 슬랙 호출 후 deploy-prd 수동 실행</li><li>배포 후 1시간 모니터링, 포스트모템 일정 등록</li></ol><p>금요일 오후 제한 시간에도 핫픽스는 가능하지만 CTO 구두 승인을 기록으로 남겨주세요.</p>",
+   "attachments": []
+  },
+  {
+   "id": "4046",
+   "title": "로그 보존 정책",
+   "created": "2024-07-08",
+   "lastModified": "2026-01-22",
+   "author": "강태양",
+   "labels": [
+    "로그",
+    "보존",
+    "정책"
+   ],
+   "ancestors": [
+    "개발 가이드",
+    "모니터링"
+   ],
+   "body": "<h2>보존 기간</h2><table><tbody><tr><th>로그 종류</th><th>저장소</th><th>보존 기간</th></tr><tr><td>애플리케이션 로그</td><td>Elasticsearch (app-logs-*)</td><td>14일</td></tr><tr><td>접근 로그 (Nginx)</td><td>Elasticsearch</td><td>90일</td></tr><tr><td>감사 로그 (kubectl, DB)</td><td>S3 아카이브</td><td>1년</td></tr><tr><td>결제 관련 로그</td><td>S3 아카이브</td><td>5년</td></tr></tbody></table><p>개인정보가 포함된 로그는 마스킹 후 저장합니다. 보존 기간 연장이 필요하면 보안팀 승인을 받으세요.</p>",
+   "attachments": []
+  },
+  {
+   "id": "4047",
+   "title": "주간 개발 회의록 (2026-11-24)",
+   "created": "2026-11-24",
+   "lastModified": "2026-11-24",
+   "author": "윤지아",
+   "labels": [
+    "회의록",
+    "주간회의"
+   ],
+   "ancestors": [
+    "개발 가이드",
+    "회의록"
+   ],
+   "body": "<h2>공유 사항</h2><ul><li>v4.2 코드 프리즈는 12/12(금)</li><li>Jenkins 종료 D-37, 잔여 job 6개</li><li>온콜 보상휴가 사용 기한 안내 (분기 내 소진)</li></ul><h2>논의</h2><p>연말 배포 동결 기간을 12/24~1/4로 할지 논의했고, 결정은 다음 주 회의로 미뤘습니다. 핫픽스는 동결 기간에도 허용.</p><p>다음 회의: 12/01(화) 10:30</p>",
+   "attachments": []
+  },
+  {
+   "id": "4048",
+   "title": "Nexus 사설 저장소 안내",
+   "created": "2023-10-02",
+   "lastModified": "2026-06-11",
+   "author": "이도윤",
+   "labels": [
+    "nexus",
+    "maven",
+    "저장소"
+   ],
+   "ancestors": [
+    "개발 가이드",
+    "인프라"
+   ],
+   "body": "<h2>저장소 목록</h2><table><tbody><tr><th>저장소</th><th>URL</th><th>용도</th></tr><tr><td>maven-releases</td><td>nexus.hanbit.local:8081/repository/maven-releases</td><td>내부 라이브러리 릴리즈</td></tr><tr><td>maven-snapshots</td><td>nexus.hanbit.local:8081/repository/maven-snapshots</td><td>SNAPSHOT</td></tr><tr><td>npm-hosted</td><td>nexus.hanbit.local:8081/repository/npm-hosted</td><td>사내 npm 패키지</td></tr><tr><td>docker-proxy</td><td>registry.hanbit.local</td><td>Docker Hub 프록시</td></tr></tbody></table><p>settings.xml 예시는 온보딩 시 멘토에게 받으세요. 릴리즈 저장소는 덮어쓰기가 금지되어 있습니다.</p>",
+   "attachments": []
+  },
+  {
+   "id": "4049",
+   "title": "SonarQube 품질 게이트",
+   "created": "2024-10-14",
+   "lastModified": "2026-08-12",
+   "author": "정민아",
+   "labels": [
+    "sonarqube",
+    "품질",
+    "CI"
+   ],
+   "ancestors": [
+    "개발 가이드",
+    "코드 리뷰"
+   ],
+   "body": "<h2>게이트 기준</h2><p>MR 파이프라인에서 SonarQube 분석이 돌고, 신규 코드 기준으로 아래 조건을 만족해야 머지 버튼이 활성화됩니다.</p><table><tbody><tr><th>지표</th><th>기준</th></tr><tr><td>신규 코드 커버리지</td><td>80% 이상</td></tr><tr><td>신규 코드 중복률</td><td>3% 이하</td></tr><tr><td>Blocker/Critical 이슈</td><td>0건</td></tr><tr><td>Security Hotspot 리뷰</td><td>100%</td></tr></tbody></table><p>레거시 모듈은 기준이 완화된 별도 게이트(Legacy)를 사용합니다. 서버: sonar.hanbit.local:9000.</p>",
+   "attachments": []
+  }
+ ],
+ "questions": [
+  {
+   "qid": "DEV-01",
+   "question": "스테이징 API 서버 주소가 뭐였지?",
+   "gold": [
+    "4010"
+   ],
+   "answer_facts": [
+    "stg-api.hanbit.local"
+   ],
+   "type": "table"
+  },
+  {
+   "qid": "DEV-02",
+   "question": "서비스 일부 기능이 죽는 중간급 장애 나면 몇 분 안에 첫 대응 들어가야 돼?",
+   "gold": [
+    "4006"
+   ],
+   "answer_facts": [
+    "30분"
+   ],
+   "type": "table"
+  },
+  {
+   "qid": "DEV-03",
+   "question": "이번 주 온콜 1차 담당 누구야? 12월 둘째 주 기준으로",
+   "gold": [
+    "4007"
+   ],
+   "answer_facts": [
+    "윤지아"
+   ],
+   "type": "table"
+  },
+  {
+   "qid": "DEV-04",
+   "question": "서버 로그 뒤져보려면 어느 주소로 들어가야 해?",
+   "gold": [
+    "4018"
+   ],
+   "answer_facts": [
+    "kibana.hanbit.local:5601"
+   ],
+   "type": "table"
+  },
+  {
+   "qid": "DEV-05",
+   "question": "대형 장애 터지면 CTO한테 몇 분 안에 1차 보고 올려야 해?",
+   "gold": [
+    "4006",
+    "94002"
+   ],
+   "answer_facts": [
+    "45분 이내"
+   ],
+   "type": "attachment"
+  },
+  {
+   "qid": "DEV-06",
+   "question": "운영 DB 조회 전용 계정 만들고 싶은데 누가 결재해줘?",
+   "gold": [
+    "4014",
+    "94006"
+   ],
+   "answer_facts": [
+    "박성민"
+   ],
+   "type": "attachment"
+  },
+  {
+   "qid": "DEV-07",
+   "question": "작년 9월 쿠폰 느려졌던 사고, 그때 문제된 커넥션 풀 설정값이 뭐였어?",
+   "gold": [
+    "4008",
+    "94003"
+   ],
+   "answer_facts": [
+    "maxPoolSize 10"
+   ],
+   "type": "attachment"
+  },
+  {
+   "qid": "DEV-08",
+   "question": "올해 바뀐 배포 방식에서는 운영 반영 버튼을 누가 눌러?",
+   "gold": [
+    "4004"
+   ],
+   "answer_facts": [
+    "릴리즈 매니저"
+   ],
+   "type": "date"
+  },
+  {
+   "qid": "DEV-09",
+   "question": "작년까지 쓰던 브랜치 방식에서 개발 중인 코드 합치던 브랜치 이름이 뭐였더라?",
+   "gold": [
+    "4001"
+   ],
+   "answer_facts": [
+    "develop"
+   ],
+   "type": "date"
+  },
+  {
+   "qid": "DEV-10",
+   "question": "MR 올리면 몇 명한테 승인 받아야 머지돼?",
+   "gold": [
+    "4005"
+   ],
+   "answer_facts": [
+    "최소 2명"
+   ],
+   "type": "paraphrase"
+  },
+  {
+   "qid": "DEV-11",
+   "question": "입사 첫날 비번 같은 건 어디다 보관하라고 했지?",
+   "gold": [
+    "4021"
+   ],
+   "answer_facts": [
+    "1Password"
+   ],
+   "type": "paraphrase"
+  },
+  {
+   "qid": "DEV-12",
+   "question": "메시지 큐 왜 카프카 안 쓰고 래빗으로 갔어?",
+   "gold": [
+    "4025"
+   ],
+   "answer_facts": [
+    "운영 인력 부담"
+   ],
+   "type": "paraphrase"
+  }
+ ]
+}

@@ -154,3 +154,7 @@ docs/                                      사용설명서(HTML·PDF), 쇼케이
 ## 라이선스
 
 코드 라이선스는 아직 정하지 않았습니다. 제3자 구성요소는 [THIRD_PARTY.md](THIRD_PARTY.md)를 보세요.
+
+## 개발·시험
+
+가상 Confluence 서버, 평가 질문 80개(보지 않은 질문 두 묶음 포함), 단위·화면·정확도 시험이 [`tests/`](tests/README.md)에 있습니다.

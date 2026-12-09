@@ -1,0 +1,494 @@
+[
+  {
+    "qid": "HO-01",
+    "space": "HR",
+    "question": "근속 12년차면 올해 연차 며칠 받아?",
+    "gold": [
+      "1001"
+    ],
+    "answer_facts": [
+      "23일"
+    ],
+    "type": "table"
+  },
+  {
+    "qid": "HO-02",
+    "space": "HR",
+    "question": "연말정산 때 안경 산 거 공제받으려면 얼마까지 돼?",
+    "gold": [
+      "1016",
+      "91001"
+    ],
+    "answer_facts": [
+      "한도 연 50만 원"
+    ],
+    "type": "attachment"
+  },
+  {
+    "qid": "HO-03",
+    "space": "HR",
+    "question": "육아휴직 들어가면 첫 석 달은 월급을 얼마까지 보전해줘?",
+    "gold": [
+      "1040",
+      "91007"
+    ],
+    "answer_facts": [
+      "상한 월 250만 원"
+    ],
+    "type": "attachment"
+  },
+  {
+    "qid": "HO-04",
+    "space": "HR",
+    "question": "야근하고 저녁 먹으면 한 번에 얼마까지 지원돼?",
+    "gold": [
+      "1018"
+    ],
+    "answer_facts": [
+      "1회 1만 2천 원"
+    ],
+    "type": "date"
+  },
+  {
+    "qid": "HO-05",
+    "space": "HR",
+    "question": "동호회 만들고 싶은데 사람 몇 명 이상 모아야 해?",
+    "gold": [
+      "1023"
+    ],
+    "answer_facts": [
+      "5명 이상"
+    ],
+    "type": "paraphrase"
+  },
+  {
+    "qid": "HO-06",
+    "space": "HR",
+    "question": "급여 관련 문의는 메일 어디로 보내?",
+    "gold": [
+      "1044"
+    ],
+    "answer_facts": [
+      "payroll@hanbit-soft.example"
+    ],
+    "type": "table"
+  },
+  {
+    "qid": "HO-07",
+    "space": "HR",
+    "question": "월급날이 일요일이면 언제 들어와?",
+    "gold": [
+      "1015"
+    ],
+    "answer_facts": [
+      "직전 영업일"
+    ],
+    "type": "paraphrase"
+  },
+  {
+    "qid": "HO-08",
+    "space": "IT",
+    "question": "비밀번호 새로 만들 때 몇 글자 이상이어야 돼?",
+    "gold": [
+      "2008"
+    ],
+    "answer_facts": [
+      "최소 길이 12자"
+    ],
+    "type": "date"
+  },
+  {
+    "qid": "HO-09",
+    "space": "IT",
+    "question": "회사 노트북은 몇 년 쓰면 교체 대상이야?",
+    "gold": [
+      "2013"
+    ],
+    "answer_facts": [
+      "일반 노트북 3년"
+    ],
+    "type": "date"
+  },
+  {
+    "qid": "HO-10",
+    "space": "IT",
+    "question": "FortiClient 켰더니 -40 에러 뜨는데 무슨 소리야?",
+    "gold": [
+      "2002",
+      "92002"
+    ],
+    "answer_facts": [
+      "오류 -40: 계정 잠금"
+    ],
+    "type": "attachment"
+  },
+  {
+    "qid": "HO-11",
+    "space": "IT",
+    "question": "정보보안 집합 교육은 어디서 들어?",
+    "gold": [
+      "2031",
+      "92012"
+    ],
+    "answer_facts": [
+      "본관 5층 대강당"
+    ],
+    "type": "attachment"
+  },
+  {
+    "qid": "HO-12",
+    "space": "IT",
+    "question": "보안 취약점 제일 심각한 걸 제보하면 포상금 얼마 줘?",
+    "gold": [
+      "2047"
+    ],
+    "answer_facts": [
+      "높음 100만원"
+    ],
+    "type": "table"
+  },
+  {
+    "qid": "HO-13",
+    "space": "IT",
+    "question": "공유 드라이브 폴더 편집 권한은 얼마마다 다시 승인받아야 돼?",
+    "gold": [
+      "2046"
+    ],
+    "answer_facts": [
+      "30일마다 재승인"
+    ],
+    "type": "paraphrase"
+  },
+  {
+    "qid": "HO-14",
+    "space": "IT",
+    "question": "밖에서 서비스데스크에 전화하려면 번호가 뭐야?",
+    "gold": [
+      "2000"
+    ],
+    "answer_facts": [
+      "02-555-0700"
+    ],
+    "type": "table"
+  },
+  {
+    "qid": "HO-15",
+    "space": "FIN",
+    "question": "경기도로 출장 가면 숙박은 하루 얼마까지 인정돼?",
+    "gold": [
+      "3011"
+    ],
+    "answer_facts": [
+      "경기 110,000원"
+    ],
+    "type": "date"
+  },
+  {
+    "qid": "HO-16",
+    "space": "FIN",
+    "question": "사원 법인카드는 한 달에 얼마까지 쓸 수 있어?",
+    "gold": [
+      "3002"
+    ],
+    "answer_facts": [
+      "사원·대리 200만원"
+    ],
+    "type": "date"
+  },
+  {
+    "qid": "HO-17",
+    "space": "FIN",
+    "question": "도쿄 출장 가면 호텔 하루 얼마까지 돼?",
+    "gold": [
+      "3013",
+      "93002"
+    ],
+    "answer_facts": [
+      "USD 210"
+    ],
+    "type": "attachment"
+  },
+  {
+    "qid": "HO-18",
+    "space": "FIN",
+    "question": "해외로 돈 보낼 때 얼마 이상이면 외환 신고를 해야 돼?",
+    "gold": [
+      "3040",
+      "93012"
+    ],
+    "answer_facts": [
+      "USD 50,000"
+    ],
+    "type": "attachment"
+  },
+  {
+    "qid": "HO-19",
+    "space": "FIN",
+    "question": "500만 원어치 살 건데 견적은 몇 군데 받아야 돼?",
+    "gold": [
+      "3017"
+    ],
+    "answer_facts": [
+      "견적 2곳 이상 비교"
+    ],
+    "type": "table"
+  },
+  {
+    "qid": "HO-20",
+    "space": "FIN",
+    "question": "하반기 부가세 확정 신고는 언제까지 해야 해?",
+    "gold": [
+      "3043"
+    ],
+    "answer_facts": [
+      "2027년 1월 25일"
+    ],
+    "type": "date"
+  },
+  {
+    "qid": "HO-21",
+    "space": "FIN",
+    "question": "갓 입사한 신입도 바로 법인카드 만들 수 있어?",
+    "gold": [
+      "3007"
+    ],
+    "answer_facts": [
+      "입사 후 3개월이 지나면 신청 가능"
+    ],
+    "type": "paraphrase"
+  },
+  {
+    "qid": "HO-22",
+    "space": "DEV",
+    "question": "작업 브랜치는 얼마까지 살려둘 수 있어?",
+    "gold": [
+      "4002"
+    ],
+    "answer_facts": [
+      "최대 2영업일"
+    ],
+    "type": "paraphrase"
+  },
+  {
+    "qid": "HO-23",
+    "space": "DEV",
+    "question": "운영 API 로드밸런서 주소가 뭐였지?",
+    "gold": [
+      "4012"
+    ],
+    "answer_facts": [
+      "prd-api-lb.hanbit.local"
+    ],
+    "type": "table"
+  },
+  {
+    "qid": "HO-24",
+    "space": "DEV",
+    "question": "Vault 서버 접속 주소랑 포트 좀 알려줘",
+    "gold": [
+      "4034",
+      "94012"
+    ],
+    "answer_facts": [
+      "vault.hanbit.local:8200"
+    ],
+    "type": "attachment"
+  },
+  {
+    "qid": "HO-25",
+    "space": "DEV",
+    "question": "v4.0 나가고 옛날 JWT 키는 언제 폐기한다고 했지?",
+    "gold": [
+      "4029",
+      "94009"
+    ],
+    "answer_facts": [
+      "2026-03-31"
+    ],
+    "type": "attachment"
+  },
+  {
+    "qid": "HO-26",
+    "space": "DEV",
+    "question": "MR 머지하려면 새로 짠 코드의 중복률이 몇 퍼센트까지 괜찮아?",
+    "gold": [
+      "4049"
+    ],
+    "answer_facts": [
+      "신규 코드 중복률 3% 이하"
+    ],
+    "type": "table"
+  },
+  {
+    "qid": "HO-27",
+    "space": "DEV",
+    "question": "금요일에는 운영 배포 몇 시 이후로는 못 해?",
+    "gold": [
+      "4004"
+    ],
+    "answer_facts": [
+      "금요일 16시 이후"
+    ],
+    "type": "paraphrase"
+  },
+  {
+    "qid": "HO-28",
+    "space": "DEV",
+    "question": "Jenkins 서버 언제 완전히 끄는 거야?",
+    "gold": [
+      "4035"
+    ],
+    "answer_facts": [
+      "2026-12-31"
+    ],
+    "type": "date"
+  },
+  {
+    "qid": "HO-29",
+    "space": "CS",
+    "question": "새로 계약하는 고객한테 SLA로 월 가동률 몇 퍼센트 보장해?",
+    "gold": [
+      "5014"
+    ],
+    "answer_facts": [
+      "월 가동률 99.9% 이상"
+    ],
+    "type": "date"
+  },
+  {
+    "qid": "HO-30",
+    "space": "CS",
+    "question": "3년 약정 걸어주면 할인 몇 %까지 해줄 수 있어?",
+    "gold": [
+      "5002"
+    ],
+    "answer_facts": [
+      "36개월 약정 22%"
+    ],
+    "type": "table"
+  },
+  {
+    "qid": "HO-31",
+    "space": "CS",
+    "question": "고객사로 직접 찾아가서 교육해주면 얼마 받아?",
+    "gold": [
+      "5034",
+      "95005"
+    ],
+    "answer_facts": [
+      "80만 원"
+    ],
+    "type": "attachment"
+  },
+  {
+    "qid": "HO-32",
+    "space": "CS",
+    "question": "대금 밀린 고객은 며칠째에 읽기 전용으로 바뀌어?",
+    "gold": [
+      "5041"
+    ],
+    "answer_facts": [
+      "D+30 읽기 전용 전환"
+    ],
+    "type": "paraphrase"
+  },
+  {
+    "qid": "HO-33",
+    "space": "CS",
+    "question": "영업포털에서 데모 환경 발급하면 며칠 쓸 수 있어?",
+    "gold": [
+      "5024"
+    ],
+    "answer_facts": [
+      "유효기간 14일"
+    ],
+    "type": "date"
+  },
+  {
+    "qid": "HO-34",
+    "space": "CS",
+    "question": "처리 목표 시간의 80%가 지났는데 아직 해결 안 됐으면 누구한테 올려?",
+    "gold": [
+      "5043"
+    ],
+    "answer_facts": [
+      "CS 팀장 최민호"
+    ],
+    "type": "table"
+  },
+  {
+    "qid": "HO-35",
+    "space": "GA",
+    "question": "손님이 차 끌고 오면 주차 몇 시간까지 공짜야?",
+    "gold": [
+      "6009"
+    ],
+    "answer_facts": [
+      "4시간 무료"
+    ],
+    "type": "paraphrase"
+  },
+  {
+    "qid": "HO-36",
+    "space": "GA",
+    "question": "구내식당 점심 먹으면 내가 내는 돈이 얼마야?",
+    "gold": [
+      "6018"
+    ],
+    "answer_facts": [
+      "5,500원"
+    ],
+    "type": "table"
+  },
+  {
+    "qid": "HO-37",
+    "space": "GA",
+    "question": "아침에 판교역에서 출근 셔틀 어디서 타?",
+    "gold": [
+      "6020",
+      "96013"
+    ],
+    "answer_facts": [
+      "판교역 1번 출구"
+    ],
+    "type": "attachment"
+  },
+  {
+    "qid": "HO-38",
+    "space": "GA",
+    "question": "회의실에서 노트북 무선으로 띄울 때 접속 코드는 어디서 봐?",
+    "gold": [
+      "6042",
+      "96006"
+    ],
+    "answer_facts": [
+      "회의실 문 옆 태블릿"
+    ],
+    "type": "attachment"
+  },
+  {
+    "qid": "HO-39",
+    "space": "GA",
+    "question": "명함 신청하면 기본으로 몇 장 만들어 줘?",
+    "gold": [
+      "6016"
+    ],
+    "answer_facts": [
+      "기본 수량 200장"
+    ],
+    "type": "date"
+  },
+  {
+    "qid": "HO-40",
+    "space": "GA",
+    "question": "올해 송년회 언제 어디서 해?",
+    "gold": [
+      "6030"
+    ],
+    "answer_facts": [
+      "14층 라운지",
+      "12월 18일 금요일"
+    ],
+    "type": "date"
+  }
+]

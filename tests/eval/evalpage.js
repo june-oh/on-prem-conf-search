@@ -115,6 +115,7 @@ window.runEval = async (questions, opts = {}) => {
       factAnsKey: facts.length ? facts.filter((f) => norm(ans + ' ' + (r.answer?.keyLine?.text || '')).includes(norm(f))).length / facts.length : null,
       factFinal: facts.length ? facts.filter((f) => norm(r.answer?.final?.text || '').includes(norm(f))).length / facts.length : null,
       finalMode: r.answer?.final?.mode,
+      factAlt: facts.length ? facts.filter((f) => norm((r.answer?.keyLine?.text || '') + ' ' + (r.answer?.alts || []).map((a) => a.text).join(' ')).includes(norm(f))).length / facts.length : null,
       factPanel: facts.length ? facts.filter((f) => norm(panel).includes(norm(f))).length / facts.length : null,
       answer: ans.slice(0, 300), expandTerms: r.trace.expandTerms, slotsTrace: r.trace.slots, llmCql: r.trace.llmCql,
     });
